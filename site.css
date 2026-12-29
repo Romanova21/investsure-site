@@ -56,6 +56,9 @@ nav.main a{font-size:13.5px;font-weight:500;letter-spacing:.03em;text-decoration
 nav.main a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--green);transition:right .35s cubic-bezier(.22,1,.36,1)}
 nav.main a:hover{color:var(--ink)}
 nav.main a:hover::after{right:0}
+nav.main a.nav-calc{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;border:1.5px solid var(--green);border-radius:999px;padding:5px 13px;color:var(--ink);font-weight:600;font-size:12.5px;white-space:nowrap}
+nav.main a.nav-calc::after{display:none}
+nav.main a.nav-calc:hover{background:var(--green);color:#fff}
 
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--body);font-weight:600;font-size:12.5px;letter-spacing:.11em;text-transform:uppercase;padding:15px 28px;border:1px solid var(--green);color:#16260A;background:var(--green);border-radius:4px;text-decoration:none;cursor:pointer;overflow:hidden;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .3s}
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 22%,rgba(255,255,255,.45) 50%,transparent 78%);transform:translateX(-120%)}
@@ -304,12 +307,14 @@ footer.site a:hover{color:var(--green-text)}
 /* four stat tiles: 4 / 2 / 1 across — never one tile orphaned on its own row */
 @media (max-width:900px){ .stats{grid-template-columns:repeat(2,minmax(0,1fr))} }
 
-@media (max-width:900px){
+@media (max-width:1240px){ nav.main{gap:clamp(9px,1.3vw,16px)} nav.main a{font-size:12.5px;letter-spacing:.01em} nav.main a.nav-calc{font-size:11.5px;padding:4px 11px} }
+@media (max-width:1060px){
   .menu-toggle{display:flex}
   nav.main{display:none;width:100%;order:4;margin-left:0;flex-direction:column;align-items:stretch;gap:0;margin-top:2px;border-top:1px solid var(--line)}
   nav.main.is-open{display:flex}
   nav.main a{padding:15px 2px;border-bottom:1px solid var(--line);font-size:15px;letter-spacing:.01em}
   nav.main a:last-child{border-bottom:0}
+  nav.main a.nav-calc{flex-direction:row;justify-content:center;gap:5px;font-size:15px;line-height:1.2;border:1.5px solid var(--green);border-radius:8px;margin:10px 0;padding:13px}
   nav.main a::after{display:none}
   .site .wrap{min-height:0;gap:12px;padding-block:10px}
   header.site .btn{padding:13px 18px;font-size:11.5px;letter-spacing:.07em}
