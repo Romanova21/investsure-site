@@ -403,3 +403,9 @@ footer.site a:hover{color:var(--green-text)}
 .ins-hero .d1{font-size:clamp(38px,4.6vw,60px)}
 .ins-hero .lede{font-size:16.5px}
 .ins-hero .hero-media .photo{aspect-ratio:4/3.1}
+
+/* broker terms strip in the For brokers band */
+.join-terms{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.join-terms .stat{padding:clamp(22px,2.6vw,34px) clamp(18px,2vw,26px)}
+.join-terms .n{font-size:clamp(34px,4vw,52px)}
+.join-terms .n sup{font-size:.42em}
