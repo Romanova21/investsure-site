@@ -409,3 +409,7 @@ footer.site a:hover{color:var(--green-text)}
 .join-terms .stat{padding:clamp(22px,2.6vw,34px) clamp(18px,2vw,26px)}
 .join-terms .n{font-size:clamp(34px,4vw,52px)}
 .join-terms .n sup{font-size:.42em}
+
+/* illustration strip between hero and buy-online banner on the insurance page */
+.collage-strip{background:var(--surface);padding:6px 0 0}
+.collage-strip img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:var(--shadow-warm)}
