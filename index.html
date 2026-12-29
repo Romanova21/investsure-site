@@ -79,8 +79,8 @@
         </h1>
         <p class="lede hero-lede">Tell us where you are today — renting, renewing, or turned down somewhere else. We will tell you what is actually possible, and then do the work to get you into a home of your own, quickly.</p>
         <div class="hero-cta">
-          <a class="btn" href="#contact">Find out what you can afford</a>
-          <a class="btn btn--line" href="#team">Meet the brokers</a>
+          <a class="btn" href="calculator.html">Mortgage calculator: your payment in 10 seconds</a>
+          <a class="btn btn--line" href="#contact">Find out what you can afford</a>
         </div>
         <p class="award-hero">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18M8.5 9 12 21M15.5 9 12 21M7 3l1.5 6M17 3l-1.5 6"/></svg>
@@ -92,10 +92,15 @@
         <div class="photo">
           <img src="home-front.jpg" alt="A family sitting on the front steps of their own house in late afternoon light" width="1200" height="990" fetchpriority="high">
         </div>
-        <div class="float-card">
-          <p class="t">Stop paying someone else's mortgage.</p>
-          <p class="s">You can start with a 5% down payment. One call, and you'll know how much home you can afford.</p>
-          <a class="float-cta" href="tel:+12042991277">Call 204-299-1277 →</a>
+        <div class="float-card quick-calc" id="quickCalc">
+          <p class="t">What would it cost a month?</p>
+          <form class="qc-form" autocomplete="off" onsubmit="return false">
+            <label><span>Price</span><input type="number" id="qcPrice" value="400000" min="50000" step="5000" inputmode="numeric"></label>
+            <label><span>Down payment</span><input type="number" id="qcDown" value="20000" min="0" step="1000" inputmode="numeric"></label>
+            <label><span>Rate %</span><input type="number" id="qcRate" value="4.49" min="0.5" max="15" step="0.01" inputmode="decimal"></label>
+          </form>
+          <p class="qc-out"><b id="qcPay">—</b><span id="qcNote">per month, 25 years</span></p>
+          <a class="float-cta" href="calculator.html">Open the full calculator →</a>
         </div>
       </div>
     </div>
@@ -650,4 +655,25 @@ if(!reduce && "IntersectionObserver" in window){
 }
 </script>
 
+<script src="calculator.js" defer></script>
+<script>
+(function(){
+  function fmt(n){ return "$" + Math.round(n).toLocaleString("en-CA"); }
+  function run(){
+    var C = window.InvestsureCalc; if(!C || !C.compute) return;
+    var price = +document.getElementById("qcPrice").value || 0;
+    var down = +document.getElementById("qcDown").value || 0;
+    var rate = +document.getElementById("qcRate").value || 0;
+    var out = document.getElementById("qcPay"), note = document.getElementById("qcNote");
+    if(price < 50000 || rate <= 0){ out.textContent = "—"; note.textContent = "enter a price and a rate"; return; }
+    var r = C.compute({price: price, down: down, rate: rate, amortization: 25, term: 5, frequency: "monthly", province: "MB"});
+    if(r.warnings && r.warnings.length && down < r.minDown - 0.5){ out.textContent = fmt(r.minDown); note.textContent = "minimum down payment for this price"; return; }
+    out.textContent = fmt(r.payment);
+    note.textContent = "per month, 25 years" + (r.insured ? ", insurance premium included" : "");
+  }
+  function ready(){ ["qcPrice","qcDown","qcRate"].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener("input", run); }); run(); }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(ready, 0); }); else setTimeout(ready, 0);
+  window.addEventListener("load", run);
+})();
+</script>
 </body></html>

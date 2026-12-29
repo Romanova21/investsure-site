@@ -371,3 +371,15 @@ footer.site a:hover{color:var(--green-text)}
   .float-card{position:relative;left:auto;right:auto;bottom:auto;margin:-28px 12px 0;max-width:none}
   .hero-media{margin-bottom:0}
 }
+
+/* quick calculator card in the hero */
+.float-card.quick-calc{max-width:340px;padding:16px 20px 18px}
+.quick-calc .t{margin-bottom:10px}
+.qc-form{display:grid;grid-template-columns:1.2fr 1.2fr .8fr;gap:8px;margin:0 0 10px}
+.qc-form label{display:grid;gap:3px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.qc-form input{width:100%;min-width:0;font:inherit;font-size:14px;padding:7px 8px;border:1px solid var(--line-2);border-radius:6px;background:#fff;color:var(--ink)}
+.qc-form input:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.qc-out{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;flex-wrap:wrap}
+.qc-out b{font-family:inherit;font-size:28px;line-height:1;color:var(--navy)}
+.qc-out span{font-size:12px;color:var(--ink-3)}
+@media (max-width:1060px){ .float-card.quick-calc{position:static;max-width:none;margin-top:14px} }
