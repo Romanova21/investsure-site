@@ -397,3 +397,9 @@ footer.site a:hover{color:var(--green-text)}
   .shead-grid .photo,.shead-grid--flip .photo{order:-1;justify-self:start}
   .buy-cta{justify-content:flex-start}
 }
+
+/* insurance page hero */
+.ins-hero{padding-block:clamp(40px,5vw,72px)}
+.ins-hero .d1{font-size:clamp(38px,4.6vw,60px)}
+.ins-hero .lede{font-size:16.5px}
+.ins-hero .hero-media .photo{aspect-ratio:4/3.1}
