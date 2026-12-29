@@ -10,7 +10,10 @@
    - Qualifying (stress-test) rate: the greater of contract rate + 2% and 5.25%.
    - Land transfer tax: Manitoba brackets (0 / 0.5 / 1 / 1.5 / 2%); Ontario brackets with first-time rebate up to $4,000,
      Toronto municipal tax of the same shape with rebate up to $4,475; Alberta has no land transfer tax, only registration fees.
-   Pure functions are exported for tests; the DOM part runs only in a browser. */
+   Pure functions are exported for tests; the DOM part runs only in a browser.
+   Languages: the strings below (EN) are the English defaults. A page that includes i18n/ru.js or
+   i18n/uk.js before this file sets window.I18N; when I18N.calc exists it replaces EN and
+   I18N.locale drives number formatting (toLocaleString). The numbers are the same in every language. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.InvestsureCalc = factory();
@@ -18,13 +21,36 @@
   'use strict';
 
   var FREQ = {
-    monthly: { n: 12, accel: false, label: 'Monthly' },
-    semimonthly: { n: 24, accel: false, label: 'Semi-monthly' },
-    biweekly: { n: 26, accel: false, label: 'Bi-weekly' },
-    biweeklyAccel: { n: 26, accel: true, label: 'Accelerated bi-weekly' },
-    weekly: { n: 52, accel: false, label: 'Weekly' },
-    weeklyAccel: { n: 52, accel: true, label: 'Accelerated weekly' }
+    monthly: { n: 12, accel: false },
+    semimonthly: { n: 24, accel: false },
+    biweekly: { n: 26, accel: false },
+    biweeklyAccel: { n: 26, accel: true },
+    weekly: { n: 52, accel: false },
+    weeklyAccel: { n: 52, accel: true }
   };
+
+  /* English strings; same keys as I18N.calc in i18n/ru.js and i18n/uk.js */
+  var EN = {
+    freq: { monthly: 'Monthly', semimonthly: 'Semi-monthly', biweekly: 'Bi-weekly', biweeklyAccel: 'Accelerated bi-weekly', weekly: 'Weekly', weeklyAccel: 'Accelerated weekly' },
+    ltt: {
+      mb: 'Manitoba land transfer tax', mbFee: 'Land titles registration fee (approx.)',
+      on: 'Ontario land transfer tax', onRebate: ' (after first-time rebate)',
+      to: 'Toronto municipal land transfer tax', toRebate: ' (after rebate)',
+      abTransfer: 'Alberta transfer registration fee (approx.)', abMortgage: 'Alberta mortgage registration fee (approx.)'
+    },
+    warnMinDown: function (money, pct) { return 'Minimum down payment for this price is ' + money + ' (' + pct + ').'; },
+    warnMillion: 'Homes of $1,500,000 and more need at least 20% down and cannot be insured.',
+    warnInsuredAmort: function (maxAmort, firstTime) { return 'Insured mortgages are limited to ' + maxAmort + ' years of amortization' + (firstTime ? ' for first-time buyers and new builds' : '') + '; calculated with ' + maxAmort + ' years.'; },
+    notePremium: function (pct, money) { return 'Mortgage default insurance premium ' + pct + ' of the loan (' + money + ') is added to the mortgage.'; },
+    notePremiumTax: function (money) { return 'Provincial sales tax on the premium (' + money + ') is paid at closing, not financed.'; },
+    noteAmort30: 'Amortizations over 30 years are offered by few lenders; most uninsured mortgages are 30 years or less.'
+  };
+  function i18n() { return (typeof window !== 'undefined' && window.I18N) || null; }
+  function T() { var w = i18n(); return (w && w.calc) || EN; }
+  function LOCALE() { var w = i18n(); return (w && w.locale) || 'en-CA'; }
+  for (var fk in FREQ) if (FREQ.hasOwnProperty(fk)) {
+    (function (key) { Object.defineProperty(FREQ[key], 'label', { enumerable: true, get: function () { return T().freq[key]; } }); })(fk);
+  }
 
   function periodicRate(annualPct, n) {
     var r = annualPct / 100;
@@ -105,26 +131,26 @@
 
   function landTransferTax(price, province, opts) {
     opts = opts || {};
-    var items = [];
+    var items = [], S = T().ltt;
     if (province === 'MB') {
-      items.push({ label: 'Manitoba land transfer tax', amount: bracketTax(price, MB) });
-      items.push({ label: 'Land titles registration fee (approx.)', amount: 70, approx: true });
+      items.push({ label: S.mb, amount: bracketTax(price, MB) });
+      items.push({ label: S.mbFee, amount: 70, approx: true });
     } else if (province === 'ON') {
       var prov = bracketTax(price, ON);
       if (opts.firstTime) prov = Math.max(0, prov - 4000);
-      items.push({ label: 'Ontario land transfer tax' + (opts.firstTime ? ' (after first-time rebate)' : ''), amount: prov });
+      items.push({ label: S.on + (opts.firstTime ? S.onRebate : ''), amount: prov });
       if (opts.toronto) {
         var city = bracketTax(price, TO);
         if (opts.firstTime) city = Math.max(0, city - 4475);
-        items.push({ label: 'Toronto municipal land transfer tax' + (opts.firstTime ? ' (after rebate)' : ''), amount: city });
+        items.push({ label: S.to + (opts.firstTime ? S.toRebate : ''), amount: city });
       }
     } else if (province === 'AB') {
       /* Alberta: no land transfer tax; Land Titles registration fees — transfer $50 + $5 per $5,000 of value;
          mortgage $50 + $1.50 per $5,000 of principal (2026 schedule; confirm on closing). */
       var transfer = 50 + Math.ceil(price / 5000) * 5;
       var mortgage = 50 + Math.ceil((opts.mortgage || 0) / 5000) * 1.5;
-      items.push({ label: 'Alberta transfer registration fee (approx.)', amount: transfer, approx: true });
-      items.push({ label: 'Alberta mortgage registration fee (approx.)', amount: mortgage, approx: true });
+      items.push({ label: S.abTransfer, amount: transfer, approx: true });
+      items.push({ label: S.abMortgage, amount: mortgage, approx: true });
     }
     var total = 0;
     for (var k = 0; k < items.length; k++) total += items[k].amount;
@@ -140,12 +166,12 @@
     var freq = FREQ[input.frequency] ? input.frequency : 'monthly';
     var province = input.province || 'MB';
     var firstTime = !!input.firstTime;
-    var notes = [], warnings = [];
+    var notes = [], warnings = [], S = T();
 
     var downPct = price > 0 ? down / price * 100 : 0;
     var minDown = minDownPayment(price);
-    if (price > 0 && down < minDown - 0.5) warnings.push('Minimum down payment for this price is ' + money(minDown) + ' (' + pct(minDown / price * 100) + ').');
-    if (price >= 1500000 && downPct < 20) warnings.push('Homes of $1,500,000 and more need at least 20% down and cannot be insured.');
+    if (price > 0 && down < minDown - 0.5) warnings.push(S.warnMinDown(money(minDown), pct(minDown / price * 100)));
+    if (price >= 1500000 && downPct < 20) warnings.push(S.warnMillion);
 
     var base = Math.max(price - down, 0);
     var premRate = insurancePremiumRate(downPct);
@@ -154,11 +180,11 @@
     var premTax = insured ? premium * premiumTax(province) : 0;
     if (insured) {
       var maxAmort = firstTime ? 30 : 25;
-      if (amort > maxAmort) { warnings.push('Insured mortgages are limited to ' + maxAmort + ' years of amortization' + (firstTime ? ' for first-time buyers and new builds' : '') + '; calculated with ' + maxAmort + ' years.'); amort = maxAmort; }
-      notes.push('Mortgage default insurance premium ' + pct(premRate) + ' of the loan (' + money(premium) + ') is added to the mortgage.');
-      if (premTax > 0) notes.push('Provincial sales tax on the premium (' + money(premTax) + ') is paid at closing, not financed.');
+      if (amort > maxAmort) { warnings.push(S.warnInsuredAmort(maxAmort, firstTime)); amort = maxAmort; }
+      notes.push(S.notePremium(pct(premRate), money(premium)));
+      if (premTax > 0) notes.push(S.notePremiumTax(money(premTax)));
     } else if (downPct >= 20 && amort > 30) {
-      notes.push('Amortizations over 30 years are offered by few lenders; most uninsured mortgages are 30 years or less.');
+      notes.push(S.noteAmort30);
     }
 
     var principal = base + premium;
@@ -175,7 +201,7 @@
     return {
       price: price, down: down, downPct: downPct, minDown: minDown,
       base: base, insured: insured, premiumRate: premRate || 0, premium: premium, premiumTax: premTax,
-      principal: principal, rate: rate, amortization: amort, term: term, frequency: freq, frequencyLabel: f.label,
+      principal: principal, rate: rate, amortization: amort, term: term, frequency: freq, frequencyLabel: S.freq[freq],
       payment: pay, monthlyEquivalent: monthlyEquivalent,
       termInterest: sim.atTerm.interest, termPrincipal: sim.atTerm.principal, balanceAtTerm: sim.atTerm.balance,
       totalInterest: sim.totalInterest, yearsToPayoff: sim.yearsToPayoff,
@@ -198,11 +224,13 @@
     return rows;
   }
 
-  function money(v) { return '$' + (Math.round(v * 100) / 100).toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-  function money0(v) { return '$' + Math.round(v).toLocaleString('en-CA'); }
-  function pct(v) { return (Math.round(v * 100) / 100).toLocaleString('en-CA', { maximumFractionDigits: 2 }) + '%'; }
+  /* Money and percentages in the page language: en-CA "$2,185.25", ru-RU "$2 185,25", uk-UA "$2 185,25". */
+  function money(v) { return '$' + (Math.round(v * 100) / 100).toLocaleString(LOCALE(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function money0(v) { return '$' + Math.round(v).toLocaleString(LOCALE()); }
+  function pct(v) { return (Math.round(v * 100) / 100).toLocaleString(LOCALE(), { maximumFractionDigits: 2 }) + '%'; }
+  function num(v) { return v.toLocaleString(LOCALE()); }
 
   return { FREQ: FREQ, periodicRate: periodicRate, levelPayment: levelPayment, paymentFor: paymentFor, simulate: simulate,
     minDownPayment: minDownPayment, insurancePremiumRate: insurancePremiumRate, qualifyingRate: qualifyingRate,
-    landTransferTax: landTransferTax, compute: compute, schedule: schedule, money: money, money0: money0, pct: pct };
+    landTransferTax: landTransferTax, compute: compute, schedule: schedule, money: money, money0: money0, pct: pct, num: num, locale: LOCALE, strings: T };
 });

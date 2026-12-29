@@ -10,7 +10,41 @@ folder is the whole site.
 |---|---|
 | `index.html` | The site — every section, and the broker data near the bottom of the file |
 | `privacy.html` | Privacy policy (PIPEDA) |
-| `*.jpg`, `*.png` | Photographs and the logo |
+| `calculator.html`, `calculator.js` | Mortgage calculator page and the engine (also used by the quick card on the home page) |
+| `insurance.html`, `for-brokers.html`, `articles.html`, `articles/` | Insurance, broker programs, the article list and the articles |
+| `ru/`, `uk/` | Russian and Ukrainian versions of every page, same folder layout as the root (see "Languages") |
+| `i18n/en.js`, `i18n/ru.js`, `i18n/uk.js` | The strings the scripts show (calculator labels, notes and warnings, the quick card), one file per language |
+| `i18n/GLOSSARY.md` | en / ru / uk terminology (mortgage and insurance); the reference for any new text |
+| `scripts/check_i18n.mjs` | Quality gate: the three versions of every page have the same ids, anchors, links and images, correct hreflang, no untranslated English |
+| `scripts/browser_check.mjs` | Headless Chromium: every page in every language renders, both calculators compute, the phone menu opens, no console errors |
+| `*.jpg`, `*.png`, `*.webp` | Photographs and the logo |
+
+## Languages
+
+English is the default and lives at the root. Russian lives under `ru/` and Ukrainian under
+`uk/`; each folder mirrors the root file for file (`ru/index.html`, `ru/calculator.html`,
+`ru/articles/mortgage-renewal-2027.html`, and the same under `uk/`). Only HTML is duplicated:
+styles, scripts, images and `calculator.js` are shared from the root and referenced with relative
+paths (`../site.css` from `ru/index.html`, `../../site.css` from `ru/articles/*.html`).
+
+Every page carries `<html lang>`, a canonical URL, four `hreflang` links (en, ru, uk and
+`x-default` = en), `og:locale`, JSON-LD with `inLanguage`, and a small switcher in the header
+(`nav.lang`, "EN · RU · UK") that links to the same page in the other languages. `sitemap.xml`
+lists all 24 URLs with `xhtml:link` alternates; `llms.txt` lists the Russian and Ukrainian pages.
+
+Texts produced by scripts live in `i18n/<lang>.js`, which defines `window.I18N` and is included
+immediately before `calculator.js` on the home page and the calculator page. `calculator.js` keeps
+its English strings as the default and uses `I18N.calc` when present; money and percentages are
+formatted with `toLocaleString(I18N.locale)`: `en-CA`, `ru-RU`, `uk-UA`. The numbers are the same
+in every language. Russian and Ukrainian menu labels are longer, so `site.css` switches those pages
+to the hamburger menu below 1240px instead of 1060px (`html[lang="ru"]`, `html[lang="uk"]`).
+
+To add a page in all three languages: write the English page at the root with canonical, hreflang,
+`og:locale` and the switcher copied from a neighbouring page; copy it to `ru/` and `uk/`, set
+`<html lang>`, canonical, `og:url`, `og:locale`, the switcher links and the asset paths, translate
+every visible string and the JSON-LD text fields (terms: `i18n/GLOSSARY.md`); add the three URLs to
+`sitemap.xml` and the ru/uk URLs to `llms.txt`; add the page to `PAGES` in both scripts; run
+`node scripts/check_i18n.mjs` (must pass) and `node scripts/browser_check.mjs`.
 
 ## Preview
 

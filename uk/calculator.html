@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Іпотечний калькулятор — Investsure Financial Inc. | канадський платіж, премія CMHC, податок на передачу нерухомості</title>
+<meta name="description" content="Канадський калькулятор іпотечного платежу: нарахування відсотків двічі на рік, прискорені платежі раз на два тижні, страхова премія за іпотекою, платіж за стрес-тестом і податок на передачу нерухомості для Манітоби, Альберти та Онтаріо.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Іпотечний калькулятор — Investsure Financial Inc.">
+<meta property="og:description" content="Яким буде платіж, скільки коштує страхування і що потрібно при закритті угоди. Канадські правила, Манітоба та Альберта.">
+<meta property="og:url" content="https://www.investsure.ca/uk/calculator.html">
+<meta property="og:image" content="https://www.investsure.ca/home-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.investsure.ca/uk/calculator.html">
+<link rel="alternate" hreflang="en" href="https://www.investsure.ca/calculator.html">
+<link rel="alternate" hreflang="ru" href="https://www.investsure.ca/ru/calculator.html">
+<link rel="alternate" hreflang="uk" href="https://www.investsure.ca/uk/calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://www.investsure.ca/calculator.html">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:locale:alternate" content="en_CA">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta name="theme-color" content="#14304F">
+<link rel="icon" href="../investsure-logo.png">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Archivo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<style>/* ---- calculator page ---- */
+.calc{padding-block:clamp(40px,5vw,72px)}
+.calc-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:36px}
+.calc-form{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);box-shadow:var(--shadow-warm)}
+.calc-form .row{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-bottom:16px}
+.calc-form .row.one{grid-template-columns:1fr}
+.calc-form label{display:grid;gap:8px;align-content:start}
+.calc-form input[type=number],.calc-form select{font-family:var(--body);font-size:16px;color:var(--ink);background:var(--cream);border:1px solid var(--line-2);border-radius:10px;padding:12px 14px;width:100%;min-width:0}
+.calc-form input:focus,.calc-form select:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px var(--green-soft)}
+.calc-form .unit{display:flex;gap:8px;align-items:center;min-width:0}
+.calc-form .unit input{flex:1}
+.calc-form .unit select{width:auto;flex:none}
+.calc-form .check{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;color:var(--ink);align-self:end;padding-bottom:6px}
+.calc-form .check input{width:20px;height:20px;accent-color:var(--green-text)}
+.calc-out{display:grid;gap:18px}
+.kpi{background:var(--navy);color:var(--on-dark);border-radius:18px;padding:clamp(22px,3vw,34px)}
+.kpi .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.kpi .v{font-family:var(--display);font-size:clamp(40px,5vw,60px);line-height:1;font-weight:500;margin:8px 0 6px}
+.kpi .s{font-size:14px;opacity:.85}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+.fact .k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.fact .v{font-family:var(--display);font-size:26px;font-weight:500;margin-top:4px;overflow-wrap:anywhere}
+.fact .s{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.notes{background:var(--honey-soft);border:1px solid #F3DDB0;border-radius:14px;padding:14px 18px;font-size:14px;color:var(--ink)}
+.notes.warn{background:#FBE9E7;border-color:#F0C4BE}
+.notes p{margin:4px 0}
+.closing,.sched{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.closing table,.sched table{width:100%;border-collapse:collapse;font-size:14px}
+.closing td,.sched td,.sched th{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.closing td:last-child,.sched td:not(:first-child),.sched th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.closing tr.total td{font-weight:700;border-bottom:0}
+.sched summary{cursor:pointer;font-weight:600;font-size:14px}
+.sched th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);text-align:left}
+.calc-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.disclaimer{font-size:12.5px;color:var(--ink-2);margin-top:26px;max-width:72ch}
+.calc h1{font-family:var(--display);font-weight:500;font-size:clamp(36px,5vw,58px);line-height:1.05;margin:0 0 14px;max-width:18ch}
+.calc h1 em{font-style:italic;color:var(--green-text)}
+.calc .lede{max-width:60ch}
+@media (max-width:900px){.calc-grid{grid-template-columns:1fr}.calc-form .row{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.facts{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Канадський іпотечний калькулятор — Investsure Financial Inc.", "url": "https://www.investsure.ca/uk/calculator.html", "inLanguage": "uk", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "provider": {"@id": "https://www.investsure.ca/#org"}, "description": "Іпотечний платіж за канадським нарахуванням відсотків двічі на рік, прискорені платежі раз на два тижні, страхова премія за іпотекою, платіж за стрес-тестом і податок на передачу нерухомості для Манітоби, Альберти та Онтаріо.", "featureList": ["Нарахування відсотків двічі на рік", "Шість періодичностей платежів, зокрема прискорені", "Рівні страхової премії CMHC / страхування іпотеки", "Кваліфікаційний платіж за стрес-тестом", "Податок на передачу нерухомості в Манітобі, Онтаріо та Торонто; збори за реєстрацію в Альберті", "Графік погашення по роках"]}</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Investsure Financial Inc. — на головну">
+      <img src="../investsure-logo.png" alt="Investsure Financial Inc." width="640" height="196">
+    </a>
+    <button class="menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="mainNav" aria-label="Основне">
+      <a href="index.html#how">Як це працює</a>
+      <a href="index.html#team">Наші брокери</a>
+      <a href="index.html#why">Навіщо брокер</a>
+      <a href="index.html#mortgages">Іпотека</a>
+      <a href="calculator.html" aria-current="page">Калькулятор</a>
+      <a href="insurance.html">Страхування</a>
+      <a href="index.html#join">Брокерам</a>
+      <a href="articles.html">Статті</a>
+    </nav>
+    <nav class="lang" aria-label="Мова">
+      <a href="../calculator.html" lang="en" hreflang="en">EN</a><span class="sep" aria-hidden="true">·</span><a href="../ru/calculator.html" lang="ru" hreflang="ru">RU</a><span class="sep" aria-hidden="true">·</span><a href="calculator.html" lang="uk" hreflang="uk" aria-current="true">UK</a>
+    </nav>
+    <a class="btn" href="index.html#contact">Поговорімо</a>
+  </div>
+</header>
+<main id="top">
+<section class="calc">
+  <div class="wrap">
+    <div class="eyebrow"><svg class="roof" viewBox="0 0 44 12" aria-hidden="true"><path d="M1 11 L22 1 L43 11"/></svg><span>Іпотечний калькулятор · канадські правила</span></div>
+    <h1>Яким буде <em>платіж</em> і що потрібно при закритті угоди?</h1>
+    <p class="lede">Платежі так, як їх рахують канадські кредитори (нарахування відсотків двічі на рік), страхова премія за іпотекою, коли перший внесок менший за 20%, платіж за стрес-тестом, за яким ви маєте пройти перевірку, і податок на передачу нерухомості для Манітоби, Альберти та Онтаріо. Лише оцінка: справжні цифри приходять разом із попереднім схваленням.</p>
+
+    <div class="calc-grid">
+      <form class="calc-form" id="calcForm" autocomplete="off" novalidate>
+        <div class="row">
+          <label>Ціна житла<input type="number" id="price" inputmode="decimal" min="0" step="1000" value="450000"></label>
+          <label>Перший внесок
+            <span class="unit"><input type="number" id="down" inputmode="decimal" min="0" step="500" value="45000"><select id="downUnit" aria-label="Одиниця першого внеску"><option value="cad">$</option><option value="pct">%</option></select></span>
+          </label>
+        </div>
+        <div class="row">
+          <label>Відсоткова ставка, % на рік<input type="number" id="rate" inputmode="decimal" min="0" max="25" step="0.01" value="4.49"></label>
+          <label>Амортизація, років<select id="amort"><option>10</option><option>15</option><option>20</option><option selected>25</option><option>30</option></select></label>
+        </div>
+        <div class="row">
+          <label>Термін договору, років<select id="term"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>7</option><option>10</option></select></label>
+          <label>Періодичність платежів<select id="freq"><option value="monthly">Щомісяця</option><option value="semimonthly">Двічі на місяць</option><option value="biweekly">Раз на два тижні</option><option value="biweeklyAccel">Прискорено раз на два тижні</option><option value="weekly">Щотижня</option><option value="weeklyAccel">Прискорено щотижня</option></select></label>
+        </div>
+        <div class="row">
+          <label>Провінція<select id="province"><option value="MB" selected>Манітоба</option><option value="AB">Альберта</option><option value="ON">Онтаріо</option></select></label>
+          <label class="check" id="torontoWrap" hidden><input type="checkbox" id="toronto"> Житло в межах міста Торонто</label>
+        </div>
+        <div class="row one">
+          <label class="check"><input type="checkbox" id="firstTime"> Перше житло або новобудова (застрахована амортизація 30 років, знижки в Онтаріо)</label>
+        </div>
+        <p class="micro" style="margin:6px 0 0">Результати оновлюються, поки ви вводите. Нічого нікуди не надсилається.</p>
+      </form>
+
+      <div class="calc-out" aria-live="polite">
+        <div class="kpi"><div class="k" id="payLabel">Щомісячний платіж</div><div class="v" id="payment">—</div><div class="s" id="paySub">—</div></div>
+        <div class="facts">
+          <div class="fact"><div class="k">Сума іпотеки</div><div class="v" id="principal">—</div><div class="s" id="principalSub">—</div></div>
+          <div class="fact"><div class="k">Страхова премія</div><div class="v" id="premium">—</div><div class="s" id="premiumSub">—</div></div>
+          <div class="fact"><div class="k">Платіж за стрес-тестом</div><div class="v" id="qualPay">—</div><div class="s" id="qualSub">—</div></div>
+          <div class="fact"><div class="k">Залишок після терміну</div><div class="v" id="balance">—</div><div class="s" id="balanceSub">—</div></div>
+          <div class="fact"><div class="k">Відсотки за термін</div><div class="v" id="termInterest">—</div><div class="s" id="termInterestSub">—</div></div>
+          <div class="fact"><div class="k">Виплата за</div><div class="v" id="payoff">—</div><div class="s" id="payoffSub">—</div></div>
+        </div>
+        <div class="notes warn" id="warnings" hidden></div>
+        <div class="notes" id="notes" hidden></div>
+        <div class="closing"><table id="closingTable"><tbody></tbody></table></div>
+        <details class="sched"><summary>Графік по роках</summary><table id="schedTable"><thead><tr><th>Рік</th><th>Основний борг</th><th>Відсотки</th><th>Залишок</th></tr></thead><tbody></tbody></table></details>
+        <div class="calc-cta"><a class="btn" href="index.html#contact">Отримати попереднє схвалення</a><a class="btn ghost" href="index.html#mortgages">Як ми працюємо</a></div>
+        <p class="disclaimer">Ці цифри — оцінка для планування. Ставки, премії, податки та правила кредиторів змінюються; показані правила застрахованої іпотеки стосуються житла для власного проживання вартістю до $1 500 000. Ваш фактичний платіж, страхову премію та витрати при закритті угоди підтверджують письмово разом із попереднім схваленням. Investsure Financial Inc. — іпотечна брокерська компанія з ліцензіями в Манітобі та Альберті.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="logo" style="margin-bottom:18px"><img src="../investsure-logo.png" alt="Investsure Financial Inc." width="640" height="196"></span>
+        <ul>
+          <li><a href="tel:+12042991277">204-299-1277</a></li>
+          <li><a href="mailto:info@investsure.ca">info@investsure.ca</a></li>
+          <li>532 Campbell St., Winnipeg, MB R3N 1C1</li>
+        </ul>
+      </div>
+      <div><h4>Іпотека</h4><ul>
+        <li><a href="index.html#mortgages">Ваше перше житло</a></li><li><a href="index.html#mortgages">Попереднє схвалення</a></li>
+        <li><a href="index.html#mortgages">Рефінансування</a></li><li><a href="index.html#mortgages">Продовження і перехід</a></li>
+        <li><a href="index.html#lenders">Панель кредиторів</a></li><li><a href="calculator.html">Іпотечний калькулятор</a></li>
+        <li><a href="articles.html">Статті</a></li>
+        <li><a href="insurance.html">Захист і страхування</a></li></ul></div>
+      <div><h4>Брокерська компанія</h4><ul>
+        <li><a href="index.html#team">Наші брокери</a></li><li><a href="index.html#process">Що ми робимо</a></li>
+        <li><a href="index.html#join">Приєднатися до Investsure Financial Inc.</a></li><li><a href="for-brokers.html">Брокерам: програми</a></li><li><a href="index.html#contact">Контакти</a></li></ul></div>
+      <div><h4>Регулятори</h4><ul>
+        <li>Manitoba Financial Services Agency (Агентство фінансових послуг Манітоби)</li>
+        <li>Real Estate Council of Alberta (Рада з нерухомості Альберти)</li>
+        <li>Член мережі CENTUM</li></ul></div>
+    </div>
+    <div class="legal">
+      <p><b>Investsure Financial Inc.</b> — ліцензована іпотечна брокерська компанія і член мережі CENTUM, що працює з клієнтами по всій Канаді. Усі, хто вказаний на цьому сайті, ведуть іпотечну брокерську діяльність через Investsure Financial Inc.</p>
+      <p>Винагороду брокера за більшістю житлових іпотек сплачує кредитор; за деякими файлами, зокрема приватним, альтернативним і комерційним фінансуванням, плату може вносити позичальник. Про будь-яку плату та повну вартість кредиту вам повідомляють письмово до того, як ви ухвалите рішення. Ставки, програми кредиторів та їхні правила змінюються без попередження і залежать від схвалення, кваліфікації та об'єкта нерухомості. Ніщо на цій сторінці не є пропозицією кредиту. Діють умови та обмеження. За умови схвалення кредиту; можливі помилки та пропуски (O.A.C. E.&amp;O.E.).</p>
+      <p>© 2026 Investsure Financial Inc. Усі права захищено. CENTUM — торговельна марка Centum Financial Group Inc., використовується за ліцензією. Кожен офіс перебуває в незалежній власності та управлінні.</p>
+    </div>
+  </div>
+</footer>
+<script src="../i18n/uk.js"></script>
+<script src="../calculator.js"></script>
+<script>
+(function(){
+  var C = window.InvestsureCalc;
+  var $ = function(id){ return document.getElementById(id); };
+  var els = ['price','down','downUnit','rate','amort','term','freq','province','toronto','firstTime'].map($);
+  function read(){
+    var price = +$('price').value || 0;
+    var downRaw = +$('down').value || 0;
+    var down = $('downUnit').value === 'pct' ? price * downRaw / 100 : downRaw;
+    return { price: price, down: down, rate: +$('rate').value || 0, amortization: +$('amort').value, term: +$('term').value,
+      frequency: $('freq').value, province: $('province').value, toronto: $('toronto').checked, firstTime: $('firstTime').checked };
+  }
+  function render(){
+    var inp = read();
+    $('torontoWrap').hidden = inp.province !== 'ON';
+    if (!(inp.price > 0)) return;
+    var r = C.compute(inp);
+    var f = C.FREQ[r.frequency];
+    /* texts come from window.I18N.page (i18n/<lang>.js, loaded before calculator.js); numbers from calculator.js in the page locale */
+    var T = window.I18N.page;
+    $('payLabel').textContent = T.payLabel(r.frequency, r.frequencyLabel);
+    $('payment').textContent = C.money(r.payment);
+    $('paySub').textContent = T.paySub(f.n !== 12 ? C.money(r.monthlyEquivalent) : null, C.pct(r.rate), r.amortization, r.term);
+    $('principal').textContent = C.money0(r.principal);
+    $('principalSub').textContent = T.principalSub(C.money0(r.price), C.money0(r.down), C.pct(r.downPct), r.insured);
+    $('premium').textContent = r.insured ? C.money0(r.premium) : T.premiumZero;
+    $('premiumSub').textContent = T.premiumSub(r.insured, C.pct(r.premiumRate), r.premiumTax > 0 ? C.money0(r.premiumTax) : null, r.downPct >= 20);
+    $('qualPay').textContent = C.money(r.qualifyingPayment);
+    $('qualSub').textContent = T.qualSub(C.pct(r.qualifyingRate));
+    $('balance').textContent = C.money0(r.balanceAtTerm);
+    $('balanceSub').textContent = T.balanceSub(r.term, C.money0(r.termPrincipal));
+    $('termInterest').textContent = C.money0(r.termInterest);
+    $('termInterestSub').textContent = T.termInterestSub(C.money0(r.totalInterest));
+    $('payoff').textContent = T.payoff(Math.round(r.yearsToPayoff * 10) / 10);
+    $('payoffSub').textContent = T.payoffSub(f.accel);
+    var w = $('warnings'); w.hidden = r.warnings.length === 0; w.innerHTML = r.warnings.map(function(t){ return '<p>' + t + '</p>'; }).join('');
+    var n = $('notes'); n.hidden = r.notes.length === 0; n.innerHTML = r.notes.map(function(t){ return '<p>' + t + '</p>'; }).join('');
+    var rows = [[T.rowDown, r.down]];
+    if (r.premiumTax > 0) rows.push([T.rowPremiumTax, r.premiumTax]);
+    r.landTransfer.items.forEach(function(it){ rows.push([it.label, it.amount]); });
+    var tb = $('closingTable').tBodies[0]; tb.innerHTML = rows.map(function(x){ return '<tr><td>' + x[0] + '</td><td>' + C.money(x[1]) + '</td></tr>'; }).join('') + '<tr class="total"><td>' + T.rowTotal + '</td><td>' + C.money(r.cashToClose) + '</td></tr>';
+    var sch = C.schedule(r.principal, r.rate, r.payment, f.n, 40);
+    $('schedTable').tBodies[0].innerHTML = sch.map(function(y){ return '<tr><td>' + y.year + '</td><td>' + C.money0(y.principal) + '</td><td>' + C.money0(y.interest) + '</td><td>' + C.money0(y.balance) + '</td></tr>'; }).join('');
+  }
+  els.forEach(function(e){ e.addEventListener('input', render); e.addEventListener('change', render); });
+  $('downUnit').addEventListener('change', function(){ var p = +$('price').value || 0, d = +$('down').value || 0; if (!p) return; $('down').value = this.value === 'pct' ? Math.round(d / p * 10000) / 100 : Math.round(p * d / 100); render(); });
+  document.getElementById('calcForm').addEventListener('submit', function(e){ e.preventDefault(); render(); });
+  var btn = document.getElementById('menuBtn'), nav = document.getElementById('mainNav');
+  if (btn && nav) btn.addEventListener('click', function(){ var open = nav.classList.toggle('is-open'); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+  render();
+})();
+</script>
+
+</body></html>

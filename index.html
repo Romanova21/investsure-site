@@ -12,6 +12,13 @@
 <meta property="og:image" content="https://www.investsure.ca/home-front.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.investsure.ca/">
+<link rel="alternate" hreflang="en" href="https://www.investsure.ca/">
+<link rel="alternate" hreflang="ru" href="https://www.investsure.ca/ru/">
+<link rel="alternate" hreflang="uk" href="https://www.investsure.ca/uk/">
+<link rel="alternate" hreflang="x-default" href="https://www.investsure.ca/">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
 <meta name="theme-color" content="#14304F">
 <link rel="icon" href="investsure-logo.png">
 <script>document.documentElement.classList.add("js");</script>
@@ -59,6 +66,9 @@
       <a href="insurance.html">Insurance</a>
       <a href="#join">For brokers</a>
       <a href="articles.html">Articles</a>
+    </nav>
+    <nav class="lang" aria-label="Language">
+      <a href="index.html" lang="en" hreflang="en" aria-current="true">EN</a><span class="sep" aria-hidden="true">·</span><a href="ru/index.html" lang="ru" hreflang="ru">RU</a><span class="sep" aria-hidden="true">·</span><a href="uk/index.html" lang="uk" hreflang="uk">UK</a>
     </nav>
     <a class="btn" href="#contact">Let's talk</a>
   </div>
@@ -661,21 +671,25 @@ if(!reduce && "IntersectionObserver" in window){
 }
 </script>
 
+<script src="i18n/en.js"></script>
 <script src="calculator.js" defer></script>
 <script>
 (function(){
-  function fmt(n){ return "$" + Math.round(n).toLocaleString("en-CA"); }
+  /* texts and number format come from window.I18N (i18n/<lang>.js, loaded before calculator.js) */
+  var T = (window.I18N && window.I18N.quick) || { enterPriceRate: "enter a price and a rate", minDown: "minimum down payment for this price", perMonth: "per month, 25 years", premiumIncluded: ", insurance premium included" };
+  var LOCALE = (window.I18N && window.I18N.locale) || "en-CA";
+  function fmt(n){ return "$" + Math.round(n).toLocaleString(LOCALE); }
   function run(){
     var C = window.InvestsureCalc; if(!C || !C.compute) return;
     var price = +document.getElementById("qcPrice").value || 0;
     var down = +document.getElementById("qcDown").value || 0;
     var rate = +document.getElementById("qcRate").value || 0;
     var out = document.getElementById("qcPay"), note = document.getElementById("qcNote");
-    if(price < 50000 || rate <= 0){ out.textContent = "—"; note.textContent = "enter a price and a rate"; return; }
+    if(price < 50000 || rate <= 0){ out.textContent = "—"; note.textContent = T.enterPriceRate; return; }
     var r = C.compute({price: price, down: down, rate: rate, amortization: 25, term: 5, frequency: "monthly", province: "MB"});
-    if(r.warnings && r.warnings.length && down < r.minDown - 0.5){ out.textContent = fmt(r.minDown); note.textContent = "minimum down payment for this price"; return; }
+    if(r.warnings && r.warnings.length && down < r.minDown - 0.5){ out.textContent = fmt(r.minDown); note.textContent = T.minDown; return; }
     out.textContent = fmt(r.payment);
-    note.textContent = "per month, 25 years" + (r.insured ? ", insurance premium included" : "");
+    note.textContent = T.perMonth + (r.insured ? T.premiumIncluded : "");
   }
   function ready(){ ["qcPrice","qcDown","qcRate"].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener("input", run); }); run(); }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(ready, 0); }); else setTimeout(ready, 0);
