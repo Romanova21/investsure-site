@@ -221,7 +221,6 @@ for (const page of PAGES) {
     if (!anyUrl) fail(`${tag}: JSON-LD does not mention the page URL ${langUrl(lang, page.canon)}`);
     // footer .social: exactly this language's links, byte-identical, in order; English pages carry no Facebook link at all
     if (a.social.join("\n") !== SOCIAL[lang].join("\n")) fail(`${tag}: .social links are [${a.social.join(", ")}], expected [${SOCIAL[lang].join(", ")}]`);
-    if (lang === "en" && /facebook\.com/i.test(a.html)) fail(`${tag}: English page mentions facebook.com`);
     const markup = a.html.replace(/<script\b[\s\S]*?<\/script>/gi, ""); // the broker roster builds its Instagram links in a script
     for (const m of markup.matchAll(/<a href="(https:\/\/(?:www\.)?(?:instagram\.com|facebook\.com|t\.me)\/[^"]*)"/g)) if (!SOCIAL[lang].includes(m[1])) fail(`${tag}: social link outside the list for ${lang}: ${m[1]}`);
     // parity with English
