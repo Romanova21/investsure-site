@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Porting застрахованной ипотеки | Investsure Financial</title>
+<meta name="description" content="Porting сохраняет ставку и зачитывает оплаченную премию: 100/50/25% в пределах 6/12/24 месяцев у CMHC, Sagen и Canada Guaranty. Сроки и проверки кредитора.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Porting застрахованной ипотеки | Investsure Financial">
+<meta property="og:description" content="Porting сохраняет ставку и зачитывает оплаченную премию: 100/50/25% в пределах 6/12/24 месяцев у CMHC, Sagen и Canada Guaranty. Сроки и проверки кредитора.">
+<meta property="og:url" content="https://www.investsure.ca/ru/articles/porting-insured-mortgage.html">
+<meta property="og:image" content="https://www.investsure.ca/home-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.investsure.ca/ru/articles/porting-insured-mortgage.html">
+<link rel="alternate" hreflang="en" href="https://www.investsure.ca/articles/porting-insured-mortgage.html">
+<link rel="alternate" hreflang="ru" href="https://www.investsure.ca/ru/articles/porting-insured-mortgage.html">
+<link rel="alternate" hreflang="uk" href="https://www.investsure.ca/uk/articles/porting-insured-mortgage.html">
+<link rel="alternate" hreflang="x-default" href="https://www.investsure.ca/articles/porting-insured-mortgage.html">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_CA">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta name="theme-color" content="#14304F">
+<link rel="icon" href="../../investsure-logo.png">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Archivo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../site.css">
+<style>/* ---- article page ---- */
+.post-wrap{padding-block:clamp(40px,5vw,72px)}
+.post{max-width:680px}
+.post h1{font-family:var(--display);font-weight:500;font-size:clamp(34px,4.6vw,54px);line-height:1.07;margin:0 0 16px}
+.byline{font-size:13px;color:var(--ink-3);letter-spacing:.02em;margin-bottom:28px}
+.byline time{color:inherit}
+.short{background:var(--sky-soft);border-left:3px solid var(--sky);border-radius:0 12px 12px 0;padding:18px 22px;font-size:clamp(16px,1.35vw,18px);color:var(--ink);margin-bottom:36px}
+.post h2{font-family:var(--display);font-weight:500;font-size:clamp(26px,2.8vw,34px);margin:40px 0 14px}
+.post h2.faq-h{margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.post p{margin:0 0 16px;font-size:17px;line-height:1.65;color:var(--ink)}
+.post p strong{color:var(--ink)}
+.post ul{margin:0 0 18px;padding:0;display:grid;gap:9px}
+.post li{list-style:none;display:flex;gap:14px;font-size:17px;line-height:1.65;color:var(--ink)}
+.post li::before{content:"";flex:none;width:8px;height:8px;margin-top:10px;border-left:2px solid var(--green);border-top:2px solid var(--green);clip-path:polygon(0 100%,50% 0,100% 100%)}
+.post a{color:var(--green-text)}
+.tbl{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin:6px 0 22px;overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:12px 4px 8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:last-child,.tbl th:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.faq{margin-bottom:22px}
+.faq h3{font-family:var(--body);font-size:17px;font-weight:600;color:var(--ink);margin:0 0 6px;line-height:1.4}
+.cta-box{margin-top:44px;background:var(--honey-soft);border:1px solid #F3DDB0;border-radius:14px;padding:clamp(20px,3vw,28px);display:grid;gap:18px}
+.cta-box p{margin:0;font-style:italic;font-size:17px;color:var(--ink)}
+.cta-box .btn{justify-self:start;color:#16260A}
+.cta-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+.cta-actions .btn{min-height:48px;padding:12px 22px}
+.cta-actions .btn--line{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.cta-actions .btn svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cta-box .cta-note{font-style:normal;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.post .back-link{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);text-decoration:none;margin-bottom:30px}
+.post .back-link:hover{color:var(--green-text)}
+.disclaimer{font-size:12.5px;color:var(--ink-3);margin-top:30px;max-width:72ch}
+
+.post h3{font-family:var(--body);font-size:17px;font-weight:600;color:var(--ink);margin:26px 0 8px;line-height:1.4}
+.post li>span{min-width:0}
+.post ol{margin:0 0 18px;padding:0;display:grid;gap:9px;counter-reset:step}
+.post ol li{counter-increment:step}
+.post ol li::before{content:counter(step) ".";width:auto;height:auto;margin-top:0;border:0;clip-path:none;min-width:1.3em;font-weight:600;color:var(--green-text)}
+    .calc-note{margin:18px 0 26px;padding:14px 18px;border-left:4px solid var(--honey, #c9a227);background:var(--paper-2, #faf7f0);border-radius:6px;font-size:1.02em}
+    .calc-note a{font-weight:700}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Porting застрахованной ипотеки: как не заплатить премию дважды","description":"Porting сохраняет ставку и зачитывает оплаченную премию: 100/50/25% в пределах 6/12/24 месяцев у CMHC, Sagen и Canada Guaranty. Сроки и проверки кредитора.","inLanguage":"ru","author":{"@type":"Person","@id":"https://www.investsure.ca/#marianna","name":"Marianna Fradkov","alternateName":"Марьяна Фрадков","jobTitle":"Владелец / ипотечный брокер"},"publisher":{"@type":"Organization","@id":"https://www.investsure.ca/#org","name":"Investsure Financial Inc.","logo":{"@type":"ImageObject","url":"https://www.investsure.ca/investsure-logo.png"}},"image":"https://www.investsure.ca/home-front.jpg","datePublished":"2026-12-30","dateModified":"2026-12-30","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.investsure.ca/ru/articles/porting-insured-mortgage.html"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="Investsure Financial Inc. — на главную">
+      <img src="../../investsure-logo-300.png" alt="Investsure Financial Inc." width="300" height="98">
+    </a>
+    <button class="menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="mainNav" aria-label="Основное">
+      <a href="../index.html#how">Как это работает</a>
+      <a href="../index.html#team">Наши брокеры</a>
+      <a href="../index.html#why">Зачем брокер</a>
+      <a href="../index.html#mortgages">Ипотека</a>
+      <a href="../calculator.html">Калькулятор</a>
+      <a href="../insurance.html">Страхование</a>
+      <a href="../index.html#join">Агентам</a>
+      <a href="../articles.html" aria-current="page">Статьи</a>
+    </nav>
+    <nav class="lang" aria-label="Язык">
+      <a href="../../articles/porting-insured-mortgage.html" lang="en" hreflang="en">EN</a><span class="sep" aria-hidden="true">·</span><a href="porting-insured-mortgage.html" lang="ru" hreflang="ru" aria-current="true">RU</a><span class="sep" aria-hidden="true">·</span><a href="../../uk/articles/porting-insured-mortgage.html" lang="uk" hreflang="uk">UK</a>
+    </nav>
+    <div class="hdr-quick">
+      <a href="tel:+12042991277" aria-label="Позвонить в Investsure Financial Inc.: +1 204 299-1277"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
+      <a href="https://wa.me/12042991277?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20Investsure%20Financial%20Inc.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BF%D0%BE%D1%82%D0%B5%D0%BA%D1%83." target="_blank" rel="noopener" aria-label="Написать Investsure Financial Inc. в WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-3.8A8.5 8.5 0 1 1 8.3 19L4 20z"/><path d="M9.3 8.6c-.6.4-.8 1-.6 1.7a7 7 0 0 0 4.9 4.9c.7.2 1.3 0 1.7-.6l.5-.7-1.9-1-.9.9a4.6 4.6 0 0 1-2-2l.9-.9-1-1.9z"/></svg></a>
+    </div>
+    <a class="btn" href="../index.html#contact">Поговорим</a>
+  </div>
+</header>
+<main id="main">
+<section class="post-wrap">
+  <div class="wrap">
+    <article class="post">
+      <a class="back-link" href="../articles.html">← Все статьи</a>
+      <div class="eyebrow"><svg class="roof" viewBox="0 0 44 12" aria-hidden="true"><path d="M1 11 L22 1 L43 11"/></svg><span>Статьи · Страхование ипотеки</span></div>
+      <h1>Porting застрахованной ипотеки: как не заплатить премию дважды</h1>
+      <p class="byline">Автор: Марьяна Фрадков (Marianna Fradkov), владелец / ипотечный брокер · <time datetime="2026-12">декабрь 2026</time> · Правила по состоянию на декабрь 2026 года</p>
+      <p>Когда семья с застрахованной ипотекой решает переехать, возникают сразу два беспокойства. Первое — ставка: «Мы потеряем свою ставку?» Второе — уже потраченные деньги: первый взнос меньше 20% означал ипотечное страхование, и премия — нередко $10 000 и больше — была добавлена к кредиту. Остаётся ли она со старым домом, и потребует ли новый дом вторую премию? Во многих случаях ответ — нет, если переезд спланирован в правильном порядке.</p>
+      <p>Разберём, как работает porting, что переезжает в новый дом — ставка, остаток и страховка, — как три канадских страховщика (CMHC, Sagen и Canada Guaranty) зачитывают уже оплаченную премию, где начинаются и заканчиваются сроки и что проверит кредитор. Это общая информация, а не обещание банка: условия кредиторов и правила страховщиков меняются, и цифры ниже нужно сверить с вашим договором и вашими датами.</p>
+      <p class="calc-note">Используйте <a href="../calculator.html">ипотечный калькулятор</a>, чтобы увидеть полную страховую премию по цене и взносу на новый дом — цифру, с которой сравнивают доплату при porting.</p>
+      <h2 id="what-porting-is-and-what-moves-with-you">Что такое porting и что переезжает с вами</h2>
+      <p>Porting — это перенос существующей ипотеки на новую недвижимость вместо её погашения и оформления новой. Переезжают остаток, процентная ставка и оставшийся срок с его условиями. Для заёмщика, который зафиксировал ставку ниже сегодняшней, это первая причина переносить: вы сохраняете ставку до конца срока вместо того, чтобы разрывать договор и платить штраф за досрочное погашение.</p>
+      <p>Второе, что может переехать, — ипотечное страхование. Если ваш взнос был меньше 20%, ипотеку застраховал CMHC, Sagen или Canada Guaranty. Все три позволяют перенести страховку, и все три дают зачёт уже оплаченной премии, когда новой ипотеке нужна премия. Именно этот зачёт не даёт заплатить полную премию дважды. Но не каждая ипотека переносима: первый шаг — проверить собственный договор, желательно до того, как выставить старый дом на продажу.</p>
+      <h2 id="the-premium-credit-the-same-table-at-all-three-insurers">Зачёт премии: одна таблица у всех трёх страховщиков</h2>
+      <p>Три страховщика используют одну шкалу. Зачёт зависит от того, сколько времени прошло с даты закрытия вашей первоначальной покупки до даты, когда новый запрос на страхование поступил к страховщику:</p>
+      <div class="tbl"><table><thead><tr><th>Время с первоначального закрытия</th><th>Зачёт уже оплаченной премии</th></tr></thead><tbody><tr><td>До 6 месяцев</td><td>100%</td></tr><tr><td>До 12 месяцев</td><td>50%</td></tr><tr><td>До 24 месяцев</td><td>25%</td></tr><tr><td>Больше 24 месяцев</td><td>0% — страховка по-прежнему переносима, но без зачёта</td></tr></tbody></table></div>
+      <p>Для зачёта нужно, чтобы по первоначальной ипотеке была оплачена полная премия и чтобы перенос был на покупку. Хотя бы один заёмщик по новой ипотеке должен быть заёмщиком по первоначальной, а первоначальная ипотека должна обслуживаться без просрочек.</p>
+      <h2 id="three-porting-scenarios">Три сценария porting</h2>
+      <p><strong>Прямой перенос.</strong> Новая ипотека не больше текущего остатка, отношение кредита к стоимости по новому дому такое же или ниже, а амортизация не превышает оставшуюся по старому кредиту. В этом случае страховка просто переносится, и <strong>новая премия не платится</strong>.</p>
+      <p><strong>Перенос с ростом отношения кредита к стоимости.</strong> Сумма кредита не растёт, но новый дом дешевле или вы вносите меньше, поэтому отношение повышается. Премия взимается только с прироста. Собственный пример CMHC: рост отношения на 4 процентных пункта по дому за $475 000 по ставке доплаты 6,30% даёт 4% × $475 000 × 6,30% = <strong>$1 197</strong>.</p>
+      <p><strong>Перенос с новыми деньгами.</strong> Вы занимаете больше на более крупный дом. Страховщик считает две цифры и берёт меньшую: либо полную премию на всю новую ипотеку за вычетом вашего зачёта, либо премию «доплаты» только на новые средства. Ставки доплаты заметно выше — от 5,90% до 6,30% вместо 1,70%–4,00%, — но применяются только к приросту.</p>
+      <div class="tbl"><table><thead><tr><th>Отношение кредита к стоимости по новому дому</th><th>Премия на весь кредит</th><th>Премия доплаты только на прирост</th></tr></thead><tbody><tr><td>65,01%–75%</td><td>1,70%</td><td>5,90%</td></tr><tr><td>75,01%–80%</td><td>2,40%</td><td>6,05%</td></tr><tr><td>80,01%–85%</td><td>2,80%</td><td>6,20%</td></tr><tr><td>85,01%–90%</td><td>3,10%</td><td>6,25%</td></tr><tr><td>90,01%–95%</td><td>4,00%</td><td>6,30%</td></tr></tbody></table></div>
+      <h2 id="an-example-moving-after-eight-months">Пример: переезд через восемь месяцев</h2>
+      <p>Предположим, для примера, что семья купила дом за $400 000 с взносом 10%. Ипотека составила $360 000, отношение — 90%, премия — 3,10%, то есть <strong>$11 160</strong>, добавленных к кредиту. Через восемь месяцев они продают его и покупают дом за $550 000, снова с взносом 10%: $55 000, и новая ипотека составляет $495 000 при отношении 90%. Для простоты будем считать, что остаток на момент переезда — $352 000, то есть новые деньги — $143 000.</p>
+      <p>Без porting новая застрахованная ипотека в $495 000 потребовала бы полную премию 3,10% × $495 000 = <strong>$15 345</strong> — сверх $11 160, уже оплаченных по первому дому.</p>
+      <p>С porting страховщик сравнивает две цифры. Первая: полная премия $15 345 минус зачёт 50% (восемь месяцев укладываются в 12 месяцев), то есть $5 580, — получается $9 765. Вторая: премия доплаты 6,25% на новые $143 000 — получается $8 937,50. Применяется меньшая, поэтому семья платит <strong>$8 937,50</strong> — примерно на $6 400 меньше, чем новая премия с нуля. В пределах шести месяцев зачёт был бы 100%, и первая цифра снизилась бы до $4 185; через два года зачёта не было бы, и помог бы только расчёт доплаты.</p>
+      <h2 id="two-clocks-at-the-insurer-one-at-the-lender">Два срока у страховщика, один у кредитора</h2>
+      <p>Сроки — то место, где porting теряют чаще всего. Есть три периода, и считаются они от разных дат.</p>
+      <ol><li><span><strong>Срок зачёта</strong> отсчитывается от закрытия вашей первоначальной покупки: 6, 12 и 24 месяца, как в таблице выше. Продлить его нельзя.</span></li><li><span><strong>Окно переноса у страховщика</strong> отсчитывается от закрытия продажи старого дома: CMHC и Sagen указывают, что страховку можно перенести в течение шести месяцев после этой даты. В опубликованных условиях Canada Guaranty окно не указано, поэтому уточните его через кредитора.</span></li><li><span><strong>Окно переноса у кредитора</strong> — это разрыв, который он допускает между закрытием продажи и закрытием покупки. Оно прописано в вашем ипотечном договоре и у разных кредиторов разное. Например, CIBC позволяет выдать новую ипотеку за 120 дней до погашения старой. Если два закрытия не укладываются в окно, в переносе отказывают и применяется штраф за досрочное погашение.</span></li></ol>
+      <p>Поэтому назначайте обе даты закрытия с оглядкой на окно вашего кредитора и не подписывайте твёрдую продажу, пока его не знаете.</p>
+      <h2 id="what-the-lender-will-check">Что проверит кредитор</h2>
+      <p>Porting не происходит автоматически. Если сумма кредита или отношение растут, кредитор проверяет вас заново и полностью: доход, долги, кредитную историю и стресс-тест по большей из ставок — договорная плюс 2 процентных пункта или 5,25%. Если доход снизился или долги выросли, в переносе могут отказать, даже если вы платили вовремя.</p>
+      <p>Новые деньги обычно выдаются по смешанной ставке — между вашей текущей и актуальной ставкой кредитора, — поэтому «сохранённая» ставка относится к старому остатку, а не ко всей новой ипотеке. Если новый дом дешевле и вы гасите часть остатка, на погашенную часть может быть начислен штраф за досрочное погашение. Новый дом также должен соответствовать правилам страховщика: цена ниже $1,5 млн при взносе меньше 20%, то же назначение, что и раньше, и максимальная амортизация 25 лет — или 30 лет, если отношение выше 80% и вы покупаете первый дом или новостройку.</p>
+      <h2 id="a-checklist-before-you-list-the-old-home">Чек-лист до выставления старого дома на продажу</h2>
+      <ul><li><span>Прочитайте пункт о porting в ипотечном договоре: переносима ли ипотека и какое окно между закрытиями?</span></li><li><span>Найдите дату закрытия первоначальной покупки и отсчитайте 6, 12 и 24 месяца — это ваш зачёт.</span></li><li><span>Запросите у кредитора письменный расчёт штрафа за досрочное погашение, чтобы сравнить «перенести» и «разорвать и начать заново».</span></li><li><span>Запросите две страховые цифры по новому дому: полную премию минус зачёт и премию доплаты.</span></li></ul>
+      <h2 id="the-bottom-line">Вывод</h2>
+      <p>Porting сохраняет ставку и, через зачёт премии, часть уже оплаченной страховки: 100% в пределах шести месяцев с первоначального закрытия, 50% в пределах двенадцати, 25% в пределах двадцати четырёх — у всех трёх страховщиков. Но зачёт — лишь один из трёх сроков: нужно уложиться и в шестимесячное окно страховщика после продажи, и в собственное окно кредитора между закрытиями, а кредитор заново проверит вас при любом увеличении. Сверяйте правила с кредитором и страховщиком до продажи старого дома, а не после. Это общая информация, а не обещание банка или страховщика; на момент вашей заявки действуют текущие правила CMHC, Sagen и Canada Guaranty и условия вашего кредитора.</p>
+      <div class="cta-box">
+        <p>Мы проверим, переносима ли ваша ипотека, запросим у кредитора расчёт штрафа и премии и согласуем даты продажи и покупки. Вопросы: <a href="mailto:info@investsure.ca">info@investsure.ca</a>, <a href="tel:+12042991277">+1 (204) 299-1277</a>.</p>
+        <div class="cta-actions">
+          <a class="btn" href="https://app.canadianmortgageapp.com/app/marianna" target="_blank" rel="noopener">Начать предварительное одобрение</a>
+          <a class="btn btn--line" href="https://wa.me/12042991277?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20Investsure%20Financial%20Inc.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BF%D0%BE%D1%82%D0%B5%D0%BA%D1%83." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-3.8A8.5 8.5 0 1 1 8.3 19L4 20z"/><path d="M9.3 8.6c-.6.4-.8 1-.6 1.7a7 7 0 0 0 4.9 4.9c.7.2 1.3 0 1.7-.6l.5-.7-1.9-1-.9.9a4.6 4.6 0 0 1-2-2l.9-.9-1-1.9z"/></svg>WhatsApp</a>
+          <a class="btn btn--line" href="tel:+12042991277"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+1 204 299-1277</a>
+        </div>
+        <p class="cta-note">Анкета на английском. Если что-то непонятно — напишите нам, подскажем по-русски.</p>
+      </div>
+      <p class="disclaimer">Цифры — иллюстрации для планирования, а не предложение кредита. Ставки, премии, налоги и правила кредиторов меняются; ваши реальные числа подтверждаются письменно при предварительном одобрении. Investsure Financial Inc. — ипотечная брокерская компания с лицензиями в Манитобе и Альберте.</p>
+    </article>
+  </div>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="logo" style="margin-bottom:18px"><img src="../../investsure-logo-300.png" alt="Investsure Financial Inc." width="300" height="98"></span>
+        <ul>
+          <li><a href="tel:+12042991277">204-299-1277</a></li>
+          <li><a href="https://wa.me/12042991277" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:info@investsure.ca">info@investsure.ca</a></li>
+          <li>532 Campbell St., Winnipeg, MB R3N 1C1</li>
+          <li><a class="apply-link" href="https://app.canadianmortgageapp.com/app/marianna" target="_blank" rel="noopener">Анкета на предварительное одобрение</a></li>
+        </ul>
+        <div class="social">
+          <h3>Мы в соцсетях</h3>
+          <ul>
+            <li><a href="https://www.instagram.com/mortgage_ca_rus/" target="_blank" rel="noopener"><svg class="so-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61597585591100" target="_blank" rel="noopener"><svg class="so-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 7.5h-1.4c-1.2 0-1.9.8-1.9 2V21M9.8 13h5"/></svg><span>Facebook — Свой Mortgage Broker</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div><h3>Ипотека</h3><ul>
+        <li><a href="../articles/first-time-home-buyer-manitoba-2027.html">Ваше первое жильё</a></li><li><a href="../articles/down-payment-without-surprises.html">Предварительное одобрение</a></li>
+        <li><a href="../index.html#mortgages">Рефинансирование</a></li><li><a href="../articles/mortgage-renewal-2027.html">Продление и переход</a></li>
+        <li><a href="../index.html#lenders">Панель кредиторов</a></li><li><a href="../calculator.html">Ипотечный калькулятор</a></li>
+        <li><a href="../articles.html">Статьи</a></li>
+        <li><a href="../insurance.html">Защита и страхование</a></li></ul></div>
+      <div><h3>Брокерская компания</h3><ul>
+        <li><a href="../index.html#team">Наши брокеры</a></li><li><a href="../index.html#process">Что мы делаем</a></li>
+        <li><a href="../index.html#join">Присоединиться к Investsure Financial Inc.</a></li><li><a href="../for-brokers.html">Агентам: программы</a></li><li><a href="../index.html#contact">Контакты</a></li><li><a href="../privacy.html">Конфиденциальность</a></li></ul></div>
+      <div><h3>Регуляторы</h3><ul>
+        <li>Manitoba Financial Services Agency (Агентство финансовых услуг Манитобы)</li>
+        <li>Real Estate Council of Alberta (Совет по недвижимости Альберты)</li>
+        <li>Член сети CENTUM</li></ul></div>
+    </div>
+    <div class="legal">
+      <p><b>Investsure Financial Inc.</b> — лицензированная ипотечная брокерская компания и член сети CENTUM, работающая с клиентами по всей Канаде. Все, кто указан на этом сайте, ведут ипотечную брокерскую деятельность через Investsure Financial Inc.</p>
+      <p>Вознаграждение брокера по большинству жилищных ипотек платит кредитор; по некоторым сделкам, включая частное, альтернативное и коммерческое финансирование, плату может вносить заёмщик. Любая плата и полная стоимость кредита сообщаются вам письменно до того, как вы примете решение. Ставки, программы кредиторов и их правила меняются без предупреждения и зависят от одобрения, квалификации и объекта недвижимости. Ничто на этой странице не является предложением кредита. Действуют условия и ограничения. При условии одобрения кредита; возможны ошибки и пропуски (O.A.C. E.&amp;O.E.).</p>
+      <p>© 2026 Investsure Financial Inc. Все права защищены. CENTUM — товарный знак Centum Financial Group Inc., используется по лицензии. Каждый офис находится в независимом владении и управлении.</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var btn = document.getElementById("menuBtn"), nav = document.getElementById("mainNav");
+  if(!btn || !nav) return;
+  function close(){ nav.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); }
+  btn.addEventListener("click", function(){
+    var open = nav.classList.toggle("is-open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  nav.addEventListener("click", function(e){ if(e.target.closest && e.target.closest("a")) close(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") close(); });
+  window.addEventListener("resize", function(){ if(window.innerWidth > 900) close(); });
+})();
+</script>
+</body></html>

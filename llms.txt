@@ -31,6 +31,16 @@ Plain-language guides by Marianna Fradkov, Owner / Mortgage Broker; rules as of 
 - https://www.investsure.ca/articles/down-payment-without-surprises.html — A down payment without surprises: the 5% / 10% / 20% minimum down payment scale with worked examples ($350,000, $700,000, $900,000), the 90-day source-of-funds rule, gift letters, closing costs (Manitoba land transfer tax example, the 1.5% the bank asks to see) and a cushion after the purchase.
 - https://www.investsure.ca/articles/bank-said-no-what-next.html — The bank said "no", what comes next: why lenders decline (documented income, debts, credit score around 680, down payment source, self-employment, stress test), how lenders differ, how to rebuild the file, what a pre-approval does and does not guarantee, plan B and timelines.
 - https://www.investsure.ca/articles/self-employed-mortgage-canada.html — Self-employed mortgage in Canada: revenue is not income (worked example $180,000 − $110,000 = $70,000 net), two years of tax returns and Notices of Assessment, sole proprietor vs corporation (salary, dividends, retained earnings), document list, why lenders differ, the CPA advantage; start three to six months ahead.
+- https://www.investsure.ca/articles/prepayment-penalty-posted-rate.html — Three months' interest or IRD: how big banks compute the penalty from the posted rate, why broker-channel lenders differ, and when to request the figure.
+- https://www.investsure.ca/articles/cashback-mortgage-true-cost.html — How a cashback mortgage works: the higher rate over the term, clawback on early exit, the down payment rule, and how to compare offers by full cost.
+- https://www.investsure.ca/articles/duplex-5-percent-down.html — Buying a duplex with 5% down and renting the second unit: minimum down payment scale, insurance premium, rental add-back vs offset, stress test, worked example.
+- https://www.investsure.ca/articles/purchase-plus-improvements.html — Purchase Plus Improvements: renovation added to the mortgage at purchase. Quotes, as-improved value, holdback until completion, insurer and lender limits.
+- https://www.investsure.ca/articles/between-approval-and-closing.html — Lenders re-check employment and credit before funding. Why a job change, car loan, new credit or moving the down payment can undo an approved mortgage.
+- https://www.investsure.ca/articles/appraisal-below-purchase-price.html — The lender lends on the lower of price and appraised value. Two worked examples of the cash gap and four options: renegotiate, add cash, second look, walk away.
+- https://www.investsure.ca/articles/porting-insured-mortgage.html — Porting keeps your rate and credits the premium already paid: 100/50/25% within 6/12/24 months at CMHC, Sagen and Canada Guaranty. Deadlines and lender checks.
+- https://www.investsure.ca/articles/collateral-charge-and-heloc.html — Standard charge vs collateral charge: what the bank registers on your home, what switching lenders at renewal costs, and the HELOC limits of 65% and 80%.
+- https://www.investsure.ca/articles/fixed-vs-variable-by-budget.html — Fixed vs variable mortgage in Canada: exit penalty (3 months' interest vs IRD), two kinds of variable and the trigger rate, and how to choose by your budget.
+- https://www.investsure.ca/articles/fhsa-and-home-buyers-plan.html — FHSA ($8,000 a year, $40,000 lifetime) and the RRSP Home Buyers' Plan ($60,000, 15-year repayment): limits, the 90-day rule and the order to open the accounts.
 
 ## Russian and Ukrainian pages (same content and structure, translated; English is the default at the root)
 Russian (ru):
@@ -45,6 +55,16 @@ Russian (ru):
 - https://www.investsure.ca/ru/articles/bank-said-no-what-next.html — банк сказал «нет» — что дальше
 - https://www.investsure.ca/ru/articles/self-employed-mortgage-canada.html — самозанятый и ипотека: как банк читает ваш доход
 - https://www.investsure.ca/ru/articles/cuaet-mortgage-preparation.html — CUAET и свой дом в Канаде: как подготовиться к ипотеке (только по-русски и по-украински, английской версии нет)
+- https://www.investsure.ca/ru/articles/prepayment-penalty-posted-rate.html — штраф за досрочное закрытие ипотеки и posted rate: почему «три месяца процентов» — не всегда вся правда
+- https://www.investsure.ca/ru/articles/cashback-mortgage-true-cost.html — Cashback от банка — не подарок: что стоит за «деньгами на руки» при подписании
+- https://www.investsure.ca/ru/articles/duplex-5-percent-down.html — дуплекс с первым взносом 5%: как купить дом и сдавать вторую половину
+- https://www.investsure.ca/ru/articles/purchase-plus-improvements.html — Purchase Plus Improvements: ремонт, включённый в ипотеку при покупке
+- https://www.investsure.ca/ru/articles/between-approval-and-closing.html — между одобрением и закрытием сделки: что нельзя менять
+- https://www.investsure.ca/ru/articles/appraisal-below-purchase-price.html — оценка дома ниже цены покупки: кто доплачивает разницу
+- https://www.investsure.ca/ru/articles/porting-insured-mortgage.html — Porting застрахованной ипотеки: как не заплатить премию дважды
+- https://www.investsure.ca/ru/articles/collateral-charge-and-heloc.html — Collateral charge и HELOC: что банк на самом деле регистрирует на вашем доме
+- https://www.investsure.ca/ru/articles/fixed-vs-variable-by-budget.html — фиксированная или переменная ставка: выбирайте по своему бюджету, а не по прогнозам
+- https://www.investsure.ca/ru/articles/fhsa-and-home-buyers-plan.html — FHSA и Home Buyers' Plan: как собрать первый взнос с налоговыми льготами
 - https://www.investsure.ca/ru/for-brokers.html — брокерам: программы, доли комиссии и платежи
 - https://www.investsure.ca/ru/privacy.html — уведомление о конфиденциальности
 Ukrainian (uk):
@@ -59,6 +79,16 @@ Ukrainian (uk):
 - https://www.investsure.ca/uk/articles/bank-said-no-what-next.html — банк сказав «ні» — що далі
 - https://www.investsure.ca/uk/articles/self-employed-mortgage-canada.html — самозайнятий та іпотека: як банк читає ваш дохід
 - https://www.investsure.ca/uk/articles/cuaet-mortgage-preparation.html — CUAET і власний дім у Канаді: як підготуватися до іпотеки (лише українською та російською, англійської версії немає)
+- https://www.investsure.ca/uk/articles/prepayment-penalty-posted-rate.html — штраф за дострокове закриття іпотеки і posted rate: чому «три місяці відсотків» — не завжди вся правда
+- https://www.investsure.ca/uk/articles/cashback-mortgage-true-cost.html — Cashback від банку — не подарунок: що стоїть за «грошима на руки» під час підписання
+- https://www.investsure.ca/uk/articles/duplex-5-percent-down.html — дуплекс із початковим внеском 5%: як купити дім і здавати другу половину
+- https://www.investsure.ca/uk/articles/purchase-plus-improvements.html — Purchase Plus Improvements: ремонт, включений в іпотеку під час купівлі
+- https://www.investsure.ca/uk/articles/between-approval-and-closing.html — між схваленням і закриттям угоди: що не можна змінювати
+- https://www.investsure.ca/uk/articles/appraisal-below-purchase-price.html — оцінка дому нижча за ціну купівлі: хто доплачує різницю
+- https://www.investsure.ca/uk/articles/porting-insured-mortgage.html — Porting застрахованої іпотеки: як не заплатити премію двічі
+- https://www.investsure.ca/uk/articles/collateral-charge-and-heloc.html — Collateral charge і HELOC: що банк насправді реєструє на вашому домі
+- https://www.investsure.ca/uk/articles/fixed-vs-variable-by-budget.html — фіксована чи змінна ставка: обирайте за своїм бюджетом, а не за прогнозами
+- https://www.investsure.ca/uk/articles/fhsa-and-home-buyers-plan.html — FHSA і Home Buyers' Plan: як зібрати початковий внесок із податковими пільгами
 - https://www.investsure.ca/uk/for-brokers.html — брокерам: програми, частки комісії та платежі
 - https://www.investsure.ca/uk/privacy.html — повідомлення про конфіденційність
 

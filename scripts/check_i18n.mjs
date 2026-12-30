@@ -44,7 +44,18 @@ const ALL_PAGES = [
   /* langs: a page that exists only in some languages (no English version). Parity is then checked against the first listed
      language; hreflang/sitemap carry only these languages and x-default points at xDefault; the switcher link of a missing
      language goes to that language's articles index. */
-  { file: "articles/cuaet-mortgage-preparation.html", canon: "articles/cuaet-mortgage-preparation.html", langs: ["ru", "uk"], xDefault: "uk" }
+  { file: "articles/cuaet-mortgage-preparation.html", canon: "articles/cuaet-mortgage-preparation.html", langs: ["ru", "uk"], xDefault: "uk" },
+  /* third batch of 30.12 (built by tools/build_articles_1230.mjs from inbox_own/<slug>.meta.json), en/ru/uk each */
+  { file: "articles/prepayment-penalty-posted-rate.html", canon: "articles/prepayment-penalty-posted-rate.html" },
+  { file: "articles/cashback-mortgage-true-cost.html", canon: "articles/cashback-mortgage-true-cost.html" },
+  { file: "articles/duplex-5-percent-down.html", canon: "articles/duplex-5-percent-down.html" },
+  { file: "articles/purchase-plus-improvements.html", canon: "articles/purchase-plus-improvements.html" },
+  { file: "articles/between-approval-and-closing.html", canon: "articles/between-approval-and-closing.html" },
+  { file: "articles/appraisal-below-purchase-price.html", canon: "articles/appraisal-below-purchase-price.html" },
+  { file: "articles/porting-insured-mortgage.html", canon: "articles/porting-insured-mortgage.html" },
+  { file: "articles/collateral-charge-and-heloc.html", canon: "articles/collateral-charge-and-heloc.html" },
+  { file: "articles/fixed-vs-variable-by-budget.html", canon: "articles/fixed-vs-variable-by-budget.html" },
+  { file: "articles/fhsa-and-home-buyers-plan.html", canon: "articles/fhsa-and-home-buyers-plan.html" }
 ];
 const PAGES = opt("--page") ? ALL_PAGES.filter(p => opt("--page").split(",").includes(p.file)) : ALL_PAGES;
 const FILTERED = LANGS.length !== 3 || PAGES.length !== ALL_PAGES.length;
