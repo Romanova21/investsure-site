@@ -49,7 +49,7 @@ const ALLOW = [
 ];
 /* Footer .social links per language (knowledge/SOCIAL_LINKS_2026-12-30.md): exact URLs, this order; English has no Facebook */
 const SOCIAL = {
-  en: ["https://www.instagram.com/investsure.ca/", "https://www.facebook.com/share/1EM9Hk4vpj/"],
+  en: ["https://www.instagram.com/investsure.ca/", "https://www.facebook.com/investsure"],
   ru: ["https://www.instagram.com/mortgage_ca_rus/", "https://www.facebook.com/profile.php?id=61597585591100"],
   uk: ["https://www.instagram.com/mortgage_ca/", "https://www.facebook.com/profile.php?id=61597650268198", "https://facebook.com/groups/883407731067248", "https://t.me/MortgageBrokerCA"]
 };
