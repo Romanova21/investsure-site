@@ -294,6 +294,33 @@ input:focus,select:focus,textarea:focus{border-color:var(--green);outline:none;b
 .sent{border:1px solid var(--green);border-radius:8px;padding:19px 21px;font-size:14.5px;color:var(--ink-2);background:var(--green-soft)}
 .sent b{display:block;font-family:var(--display);font-size:22px;color:var(--ink);margin-bottom:7px;font-weight:500}
 
+/* ---------- lead form (home pages, #contact): requests go by email to info@investsure.ca through FormSubmit; lead-form.js ----------
+   Labels are visible, every control is at least 44px tall, the status line is a live region. Without JavaScript the
+   form posts to FormSubmit itself and comes back to #lead-thanks (shown through :target). */
+.lead-form{margin-top:30px;display:grid;gap:18px;position:relative}
+.lead-form .lf-fields{display:grid;gap:18px}
+.lead-form .lf-field{display:grid;gap:8px;min-width:0}
+.lead-form .lf-field label{display:block}
+.lead-form .lf-optional{font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--ink-3)}
+.lead-form input[type=text],.lead-form input[type=tel],.lead-form input[type=email],.lead-form select,.lead-form textarea{min-height:46px}
+.lead-form select{cursor:pointer}
+.lead-form .consent{align-items:flex-start;min-height:44px;font-size:13.5px}
+.lead-form .consent input{width:24px;height:24px;margin-top:1px;cursor:pointer}
+.lead-form .consent label{display:inline;font-size:inherit;font-weight:400;letter-spacing:0;text-transform:none;color:inherit;line-height:inherit;cursor:pointer}
+.lead-form .consent a{color:var(--green-text)}
+.lead-form .lf-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.lead-form .btn{min-height:46px}
+.lead-form .btn[disabled]{opacity:.65;cursor:progress;transform:none;box-shadow:none}
+.lead-form .lf-status{display:grid;gap:10px}
+.lead-form .lf-note{font-size:14px;color:var(--ink-2)}
+.lead-form .lf-note--error{color:#7E261B;background:#FCEFEC;border:1px solid #E6B4AB;border-radius:8px;padding:14px 16px} /* 7.6:1 on the pink */
+.lead-form .lf-note--error a{color:inherit;font-weight:600}
+.lead-form .is-invalid{border-color:#B3392B;box-shadow:0 0 0 3px rgba(179,57,43,.14)}
+.lead-form .lf-thanks{display:none;margin:0}
+.lead-form .lf-thanks:target,.lead-form .lf-thanks.is-shown{display:block}
+/* honeypot for bots: off-screen, never focusable, never read out */
+.lead-form .hp{position:absolute!important;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+
 /* ---------- footer ---------- */
 footer.site{background:var(--surface);border-top:1px solid var(--line);padding-block:clamp(50px,6vw,76px) 36px}
 .foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:38px;align-items:start}

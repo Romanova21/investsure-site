@@ -334,7 +334,46 @@
         <div class="eyebrow"><svg class="roof" viewBox="0 0 46 12"><path d="M1 11 L23 1 L45 11"/></svg><span class="micro">Start here</span></div>
         <h2 class="d2">Tell us where you are today.</h2>
         <p class="lede" style="margin-top:18px">Renting, renewing, or turned down somewhere else — call or message the brokerage, or any of our brokers directly. We will tell you what is possible.</p>
-        <p style="margin-top:30px"><a class="btn btn--line" href="#team">Choose who to contact</a></p>
+        <form class="lead-form" id="leadForm" method="post" action="https://formsubmit.co/info@investsure.ca" data-subject="Website request">
+          <input type="hidden" name="_subject" value="Website request">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://www.investsure.ca/#lead-thanks">
+          <input type="hidden" name="_replyto" id="leadReplyTo" disabled>
+          <input type="hidden" name="page" id="leadPage" value="https://www.investsure.ca/">
+          <input type="hidden" name="language" value="en">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="lf-fields" id="leadFields">
+            <div class="row">
+              <div class="lf-field"><label for="leadName">Name</label><input type="text" id="leadName" name="name" autocomplete="name" required></div>
+              <div class="lf-field"><label for="leadPhone">Phone or WhatsApp</label><input type="tel" id="leadPhone" name="phone" autocomplete="tel" inputmode="tel" required></div>
+            </div>
+            <div class="row">
+              <div class="lf-field"><label for="leadEmail">Email <span class="lf-optional">(optional)</span></label><input type="email" id="leadEmail" name="email" autocomplete="email" inputmode="email"></div>
+              <div class="lf-field"><label for="leadSituation">Your situation</label>
+                <select id="leadSituation" name="situation" required>
+                  <option value="">Choose…</option>
+                  <option>First home</option>
+                  <option>Pre-approval</option>
+                  <option>Renewal</option>
+                  <option>Refinance</option>
+                  <option>New to Canada</option>
+                  <option>Self-employed</option>
+                  <option>Bank declined</option>
+                  <option>Other</option>
+                </select></div>
+            </div>
+            <div class="lf-field"><label for="leadMessage">Message <span class="lf-optional">(optional)</span></label><textarea id="leadMessage" name="message" rows="4" maxlength="1000"></textarea></div>
+            <div class="consent"><input type="checkbox" id="leadConsent" name="consent" value="yes" required><label for="leadConsent">I agree that Investsure Financial Inc. may contact me about my request by phone, WhatsApp or email, and store my details under its <a href="privacy.html">privacy policy</a>. No newsletters.</label></div>
+            <div class="lf-actions"><button class="btn" type="submit" id="leadSubmit">Send request</button></div>
+          </div>
+          <div class="lf-status" id="leadStatus" role="status" aria-live="polite">
+            <p class="lf-note" id="leadSending" hidden>Sending…</p>
+            <p class="lf-note lf-note--error" id="leadInvalid" hidden>Please check the highlighted fields.</p>
+            <p class="lf-note lf-note--error" id="leadError" hidden>Could not send — <a href="https://wa.me/12042991277?text=Hello%20Investsure%20Financial%20Inc.%2C%20I%20would%20like%20to%20talk%20about%20a%20mortgage." target="_blank" rel="noopener">write to us on WhatsApp</a>.</p>
+            <p class="sent lf-thanks" id="lead-thanks" tabindex="-1">Thank you — we will reply within one business day.</p>
+          </div>
+        </form>
       </div>
       <div class="contact-card rv rv-d1">
         <h3>The brokerage</h3>
@@ -689,6 +728,7 @@ if(!reduce && "IntersectionObserver" in window){
 
 <script src="i18n/en.js"></script>
 <script src="calculator.js" defer></script>
+<script src="lead-form.js" defer></script>
 <script>
 (function(){
   /* texts and number format come from window.I18N (i18n/<lang>.js, loaded before calculator.js) */

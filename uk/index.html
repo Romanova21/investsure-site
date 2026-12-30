@@ -334,7 +334,46 @@
         <div class="eyebrow"><svg class="roof" viewBox="0 0 46 12"><path d="M1 11 L23 1 L45 11"/></svg><span class="micro">Почніть тут</span></div>
         <h2 class="d2">Розкажіть про свою ситуацію.</h2>
         <p class="lede" style="margin-top:18px">Винаймаєте, продовжуєте іпотеку чи вам десь відмовили — зателефонуйте або напишіть нам чи будь-кому з наших брокерів напряму. Ми скажемо, що можливо.</p>
-        <p style="margin-top:30px"><a class="btn btn--line" href="#team">Обрати, кому написати</a></p>
+        <form class="lead-form" id="leadForm" method="post" action="https://formsubmit.co/info@investsure.ca" data-subject="Запит із сайту">
+          <input type="hidden" name="_subject" value="Запит із сайту">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://www.investsure.ca/uk/#lead-thanks">
+          <input type="hidden" name="_replyto" id="leadReplyTo" disabled>
+          <input type="hidden" name="page" id="leadPage" value="https://www.investsure.ca/uk/">
+          <input type="hidden" name="language" value="uk">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="lf-fields" id="leadFields">
+            <div class="row">
+              <div class="lf-field"><label for="leadName">Ім'я</label><input type="text" id="leadName" name="name" autocomplete="name" required></div>
+              <div class="lf-field"><label for="leadPhone">Телефон або WhatsApp</label><input type="tel" id="leadPhone" name="phone" autocomplete="tel" inputmode="tel" required></div>
+            </div>
+            <div class="row">
+              <div class="lf-field"><label for="leadEmail">Електронна пошта <span class="lf-optional">(необов'язково)</span></label><input type="email" id="leadEmail" name="email" autocomplete="email" inputmode="email"></div>
+              <div class="lf-field"><label for="leadSituation">Ваша ситуація</label>
+                <select id="leadSituation" name="situation" required>
+                  <option value="">Оберіть…</option>
+                  <option>Перше житло</option>
+                  <option>Попереднє схвалення</option>
+                  <option>Продовження іпотеки</option>
+                  <option>Рефінансування</option>
+                  <option>Нещодавно в Канаді</option>
+                  <option>Самозайнятий</option>
+                  <option>Банк відмовив</option>
+                  <option>Інше</option>
+                </select></div>
+            </div>
+            <div class="lf-field"><label for="leadMessage">Повідомлення <span class="lf-optional">(необов'язково)</span></label><textarea id="leadMessage" name="message" rows="4" maxlength="1000"></textarea></div>
+            <div class="consent"><input type="checkbox" id="leadConsent" name="consent" value="yes" required><label for="leadConsent">Я погоджуюся, що Investsure Financial Inc. зв'яжеться зі мною щодо цього запиту телефоном, у WhatsApp або електронною поштою і зберігатиме мої дані згідно з <a href="privacy.html">політикою конфіденційності</a>. Без розсилок.</label></div>
+            <div class="lf-actions"><button class="btn" type="submit" id="leadSubmit">Надіслати запит</button></div>
+          </div>
+          <div class="lf-status" id="leadStatus" role="status" aria-live="polite">
+            <p class="lf-note" id="leadSending" hidden>Надсилаємо…</p>
+            <p class="lf-note lf-note--error" id="leadInvalid" hidden>Перевірте виділені поля.</p>
+            <p class="lf-note lf-note--error" id="leadError" hidden>Не вдалося надіслати — <a href="https://wa.me/12042991277?text=%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D0%B3%D0%BE%20%D0%B4%D0%BD%D1%8F%2C%20Investsure%20Financial%20Inc.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D0%B8%20%D1%96%D0%BF%D0%BE%D1%82%D0%B5%D0%BA%D1%83." target="_blank" rel="noopener">напишіть нам у WhatsApp</a>.</p>
+            <p class="sent lf-thanks" id="lead-thanks" tabindex="-1">Дякуємо — відповімо протягом одного робочого дня.</p>
+          </div>
+        </form>
       </div>
       <div class="contact-card rv rv-d1">
         <h3>Брокерська компанія</h3>
@@ -694,6 +733,7 @@ if(!reduce && "IntersectionObserver" in window){
 
 <script src="../i18n/uk.js"></script>
 <script src="../calculator.js" defer></script>
+<script src="../lead-form.js" defer></script>
 <script>
 (function(){
   /* texts and number format come from window.I18N (i18n/<lang>.js, loaded before calculator.js) */
