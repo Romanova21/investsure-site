@@ -447,3 +447,16 @@ footer.site a:hover{color:var(--green-text)}
 /* illustration strip between hero and buy-online banner on the insurance page */
 .collage-strip{background:var(--surface);padding:6px 0 0}
 .collage-strip img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:var(--shadow-warm)}
+
+/* ---------- footer: social links, WhatsApp, application link ---------- */
+/* `.site .wrap` above is the header's flex row; the footer shares the class, so its grid and the legal text
+   were sitting side by side. The footer's wrap is a plain block: grid first, legal text below. */
+footer.site .wrap{display:block}
+.social{margin-top:24px}
+.social ul{gap:9px}
+footer.site .social li a{display:inline-flex;align-items:center;gap:9px;line-height:1.35}
+.social .so-ico{width:22px;height:22px;flex:0 0 22px;color:var(--green-text)}
+footer.site .apply-link{font-weight:600;color:var(--green-text)}
+.contact-card .apply{margin:0}
+.contact-card .apply .btn{width:100%}
+@media (max-width:640px){footer.site .social li a{padding:5px 0}}
