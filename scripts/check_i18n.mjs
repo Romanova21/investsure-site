@@ -32,14 +32,19 @@ const ALL_PAGES = [
   { file: "index.html", canon: "" },
   { file: "insurance.html", canon: "insurance.html" },
   { file: "calculator.html", canon: "calculator.html" },
-  { file: "articles.html", canon: "articles.html" },
+  { file: "articles.html", canon: "articles.html", extraHeadings: { ru: 1, uk: 1 } }, /* the CUAET article (ru/uk only) adds one card = one h2 */
   { file: "for-brokers.html", canon: "for-brokers.html" },
   { file: "privacy.html", canon: "privacy.html" },
   { file: "articles/first-time-home-buyer-manitoba-2027.html", canon: "articles/first-time-home-buyer-manitoba-2027.html" },
   { file: "articles/mortgage-renewal-2027.html", canon: "articles/mortgage-renewal-2027.html" },
   { file: "articles/newcomer-mortgage-manitoba.html", canon: "articles/newcomer-mortgage-manitoba.html" },
   { file: "articles/down-payment-without-surprises.html", canon: "articles/down-payment-without-surprises.html" },
-  { file: "articles/bank-said-no-what-next.html", canon: "articles/bank-said-no-what-next.html" }
+  { file: "articles/bank-said-no-what-next.html", canon: "articles/bank-said-no-what-next.html" },
+  { file: "articles/self-employed-mortgage-canada.html", canon: "articles/self-employed-mortgage-canada.html" },
+  /* langs: a page that exists only in some languages (no English version). Parity is then checked against the first listed
+     language; hreflang/sitemap carry only these languages and x-default points at xDefault; the switcher link of a missing
+     language goes to that language's articles index. */
+  { file: "articles/cuaet-mortgage-preparation.html", canon: "articles/cuaet-mortgage-preparation.html", langs: ["ru", "uk"], xDefault: "uk" }
 ];
 const PAGES = opt("--page") ? ALL_PAGES.filter(p => opt("--page").split(",").includes(p.file)) : ALL_PAGES;
 const FILTERED = LANGS.length !== 3 || PAGES.length !== ALL_PAGES.length;
@@ -177,9 +182,11 @@ function englishRuns(text, min) {
 /* ---------- checks ---------- */
 const results = [];
 for (const page of PAGES) {
+  const pLangs = page.langs || ALL_LANGS;
+  const ref = pLangs.includes("en") ? "en" : pLangs[0]; /* parity reference: English, or the first language of a page without English */
   const trio = {};
-  for (const lang of LANGS) trio[lang] = analyse(lang, page);
-  const en = trio.en;
+  for (const lang of LANGS) if (pLangs.includes(lang)) trio[lang] = analyse(lang, page);
+  const en = trio[ref];
   if (!en) continue;
   for (const lang of LANGS) {
     const a = trio[lang]; if (!a) continue;
@@ -189,13 +196,16 @@ for (const page of PAGES) {
     const canon = (a.html.match(/<link rel="canonical" href="([^"]+)">/) || [])[1];
     if (canon !== langUrl(lang, page.canon)) fail(`${tag}: canonical ${canon} expected ${langUrl(lang, page.canon)}`);
     const hre = Object.fromEntries([...a.html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => [m[1], m[2]]));
-    for (const l of ALL_LANGS) if (hre[l] !== langUrl(l, page.canon)) fail(`${tag}: hreflang ${l} is ${hre[l]} expected ${langUrl(l, page.canon)}`);
-    if (hre["x-default"] !== langUrl("en", page.canon)) fail(`${tag}: hreflang x-default is ${hre["x-default"]}`);
+    for (const l of ALL_LANGS) {
+      if (pLangs.includes(l)) { if (hre[l] !== langUrl(l, page.canon)) fail(`${tag}: hreflang ${l} is ${hre[l]} expected ${langUrl(l, page.canon)}`); }
+      else if (hre[l]) fail(`${tag}: hreflang ${l} present but the page has no ${l} version`);
+    }
+    if (hre["x-default"] !== langUrl(page.xDefault || "en", page.canon)) fail(`${tag}: hreflang x-default is ${hre["x-default"]}`);
     const ogl = (a.html.match(/<meta property="og:locale" content="([^"]+)">/) || [])[1];
     const want = { en: "en_CA", ru: "ru_RU", uk: "uk_UA" }[lang];
     if (ogl !== want) fail(`${tag}: og:locale ${ogl} expected ${want}`);
     const alts = [...a.html.matchAll(/<meta property="og:locale:alternate" content="([^"]+)">/g)].map(m => m[1]).sort().join(",");
-    const wantAlts = ["en_CA", "ru_RU", "uk_UA"].filter(x => x !== want).sort().join(",");
+    const wantAlts = pLangs.map(l => ({ en: "en_CA", ru: "ru_RU", uk: "uk_UA" }[l])).filter(x => x !== want).sort().join(",");
     if (alts !== wantAlts) fail(`${tag}: og:locale:alternate ${alts || "-"} expected ${wantAlts}`);
     const ogu = (a.html.match(/<meta property="og:url" content="([^"]+)">/) || [])[1];
     if (ogu !== langUrl(lang, page.canon)) fail(`${tag}: og:url ${ogu}`);
@@ -218,7 +228,7 @@ for (const page of PAGES) {
         if (l !== hl) fail(`${tag}: switcher lang/hreflang mismatch ${l}/${hl}`);
         if ((l === lang) !== !!cur) fail(`${tag}: switcher aria-current wrong on ${l}`);
         const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(a.file), href));
-        const expect = langFile(l, page.file);
+        const expect = pLangs.includes(l) ? langFile(l, page.file) : langFile(l, "articles.html"); /* no page in that language: its articles index */
         if (resolved !== expect) fail(`${tag}: switcher ${l} -> ${resolved}, expected ${expect}`);
       }
       const label = (sw[0].match(/aria-label="([^"]+)"/) || [])[1] || "";
@@ -264,8 +274,8 @@ for (const page of PAGES) {
         if (lang !== "en" && !rest.startsWith(lang + "/")) fail(`${tag}: insurance-site link must use the ${lang}/ folder: ${u}`);
       }
     }
-    // parity with English
-    if (lang !== "en") {
+    // parity with the reference language (English, or ru for a page without an English version)
+    if (lang !== ref) {
       const diff = (A, B) => [...A].filter(x => !B.has(x));
       const mi = diff(en.ids, a.ids), ex = diff(a.ids, en.ids);
       if (mi.length || ex.length) fail(`${tag}: ids differ from English (missing: ${mi.join(",") || "-"}; extra: ${ex.join(",") || "-"})`);
@@ -283,7 +293,10 @@ for (const page of PAGES) {
       const imgSet = (x) => [...new Set(x.images.map(p => p.replace(/^(ru|uk)\//, "")))].sort().join("|");
       if (imgSet(en) !== imgSet(a)) fail(`${tag}: image files differ from English`);
       const enHeads = (en.html.match(/<h[1-4]\b/g) || []).length, aHeads = (a.html.match(/<h[1-4]\b/g) || []).length;
-      if (enHeads !== aHeads) fail(`${tag}: ${aHeads} headings, English has ${enHeads}`);
+      const extraH = (page.extraHeadings && page.extraHeadings[lang]) || 0;
+      if (enHeads + extraH !== aHeads) fail(`${tag}: ${aHeads} headings, ${ref} has ${enHeads}${extraH ? ` (+${extraH} allowed)` : ""}`);
+    }
+    if (lang !== "en") {
       const title = (a.html.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
       if (!/[Ѐ-ӿ]/.test(title)) fail(`${tag}: <title> is not in ${lang}: ${title}`);
       const desc = (a.html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || "";
@@ -308,7 +321,7 @@ for (const lang of ["ru", "uk"]) {
 if (!FILTERED) {
   const sitemap = exists("sitemap.xml") ? read("sitemap.xml") : "";
   const llms = exists("llms.txt") ? read("llms.txt") : "";
-  for (const page of PAGES) for (const lang of ALL_LANGS) {
+  for (const page of PAGES) for (const lang of (page.langs || ALL_LANGS)) {
     const u = langUrl(lang, page.canon);
     if (!sitemap.includes(`<loc>${u}</loc>`)) fail(`sitemap.xml: no <loc> for ${u}`);
     if (!sitemap.includes(`hreflang="${lang}" href="${u}"`)) fail(`sitemap.xml: no xhtml:link hreflang="${lang}" for ${u}`);
@@ -320,10 +333,11 @@ if (!FILTERED) {
 const byLang = { ru: [], uk: [] };
 for (const r of results) if (r.fragments) byLang[r.lang].push(...r.fragments.map(f => `${r.file}: ${f}`));
 console.log(`Pages: ${results.filter(r => r.lang === "en").length} en, ${results.filter(r => r.lang === "ru").length} ru, ${results.filter(r => r.lang === "uk").length} uk`);
-for (const r of results.filter(r => r.lang === "en")) {
-  const ru = results.find(x => x.lang === "ru" && x.page === r.page), uk = results.find(x => x.lang === "uk" && x.page === r.page);
-  const n = (x) => x ? `${x.ids.size} ids, ${x.anchors.size} anchors, ${x.external.length} ext, ${x.images.length} img` : "missing";
-  console.log(`  ${r.file.padEnd(50)} en: ${n(r)} | ru: ${n(ru)} | uk: ${n(uk)}`);
+for (const page of PAGES) {
+  const pick = (l) => results.find(x => x.lang === l && x.page === page);
+  if (!pick("en") && !pick("ru") && !pick("uk")) continue;
+  const n = (l) => !(page.langs || ALL_LANGS).includes(l) ? "n/a" : (x => x ? `${x.ids.size} ids, ${x.anchors.size} anchors, ${x.external.length} ext, ${x.images.length} img` : "missing")(pick(l));
+  console.log(`  ${page.file.padEnd(50)} en: ${n("en")} | ru: ${n("ru")} | uk: ${n("uk")}`);
 }
 for (const lang of ["ru", "uk"]) {
   if (!LANGS.includes(lang)) continue;

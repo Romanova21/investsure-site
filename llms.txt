@@ -30,6 +30,7 @@ Plain-language guides by Marianna Fradkov, Owner / Mortgage Broker; rules as of 
 - https://www.investsure.ca/articles/newcomer-mortgage-manitoba.html — Newcomer mortgage in Canada: who qualifies with 5% down, alternative proof of credit, down-payment paper trail, recognised income, document list.
 - https://www.investsure.ca/articles/down-payment-without-surprises.html — A down payment without surprises: the 5% / 10% / 20% minimum down payment scale with worked examples ($350,000, $700,000, $900,000), the 90-day source-of-funds rule, gift letters, closing costs (Manitoba land transfer tax example, the 1.5% the bank asks to see) and a cushion after the purchase.
 - https://www.investsure.ca/articles/bank-said-no-what-next.html — The bank said "no", what comes next: why lenders decline (documented income, debts, credit score around 680, down payment source, self-employment, stress test), how lenders differ, how to rebuild the file, what a pre-approval does and does not guarantee, plan B and timelines.
+- https://www.investsure.ca/articles/self-employed-mortgage-canada.html — Self-employed mortgage in Canada: revenue is not income (worked example $180,000 − $110,000 = $70,000 net), two years of tax returns and Notices of Assessment, sole proprietor vs corporation (salary, dividends, retained earnings), document list, why lenders differ, the CPA advantage; start three to six months ahead.
 
 ## Russian and Ukrainian pages (same content and structure, translated; English is the default at the root)
 Russian (ru):
@@ -42,6 +43,8 @@ Russian (ru):
 - https://www.investsure.ca/ru/articles/newcomer-mortgage-manitoba.html — ипотека для новоприбывших в Канаде
 - https://www.investsure.ca/ru/articles/down-payment-without-surprises.html — первый взнос без сюрпризов
 - https://www.investsure.ca/ru/articles/bank-said-no-what-next.html — банк сказал «нет» — что дальше
+- https://www.investsure.ca/ru/articles/self-employed-mortgage-canada.html — самозанятый и ипотека: как банк читает ваш доход
+- https://www.investsure.ca/ru/articles/cuaet-mortgage-preparation.html — CUAET и свой дом в Канаде: как подготовиться к ипотеке (только по-русски и по-украински, английской версии нет)
 - https://www.investsure.ca/ru/for-brokers.html — брокерам: программы, доли комиссии и платежи
 - https://www.investsure.ca/ru/privacy.html — уведомление о конфиденциальности
 Ukrainian (uk):
@@ -54,6 +57,8 @@ Ukrainian (uk):
 - https://www.investsure.ca/uk/articles/newcomer-mortgage-manitoba.html — іпотека для новоприбулих у Канаді
 - https://www.investsure.ca/uk/articles/down-payment-without-surprises.html — початковий внесок без сюрпризів
 - https://www.investsure.ca/uk/articles/bank-said-no-what-next.html — банк сказав «ні» — що далі
+- https://www.investsure.ca/uk/articles/self-employed-mortgage-canada.html — самозайнятий та іпотека: як банк читає ваш дохід
+- https://www.investsure.ca/uk/articles/cuaet-mortgage-preparation.html — CUAET і власний дім у Канаді: як підготуватися до іпотеки (лише українською та російською, англійської версії немає)
 - https://www.investsure.ca/uk/for-brokers.html — брокерам: програми, частки комісії та платежі
 - https://www.investsure.ca/uk/privacy.html — повідомлення про конфіденційність
 
