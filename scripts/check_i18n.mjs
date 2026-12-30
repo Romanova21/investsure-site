@@ -3,7 +3,9 @@
    Usage: node scripts/check_i18n.mjs [--verbose] [--lang ru,uk] [--page index.html,calculator.html]
    For every page triple (en at the root, ru/, uk/):
      - same set of id attributes and of in-page anchor targets;
-     - same external links (http/https/mailto/tel), same count, identical URLs;
+     - same external links (http/https/mailto/tel), same count, identical URLs — except the per-language variants
+       below (wa.me ?text=, mailto ?subject=, the insurance site's ru/ and uk/ folders, the footer social links),
+       which are compared on their normalised form and must each be this language's own variant;
      - same number of <img> and the same image files (shared from the root, never copied);
      - every relative href/src resolves to an existing file; every #fragment exists in its target page;
      - <html lang>, canonical, the four hreflang links (en, ru, uk, x-default), og:locale, og:url;
@@ -56,6 +58,30 @@ const SOCIAL = {
   ru: ["https://www.instagram.com/mortgage_ca_rus/", "https://www.facebook.com/profile.php?id=61597585591100"],
   uk: ["https://www.instagram.com/mortgage_ca/", "https://www.facebook.com/profile.php?id=61597650268198", "https://facebook.com/groups/883407731067248", "https://t.me/MortgageBrokerCA"]
 };
+
+/* Per-language variants of otherwise identical external links (UX review 30.12.2026 §4, items 1, 2, 4, 11).
+   Link parity with English is checked on the normalised form (parityKey); the variant itself must be in this language's list. */
+const WA_TEXT = { /* allowed ?text= values of https://wa.me/12042991277 links: [client, mortgage agent] */
+  en: ["Hello%20Investsure%20Financial%20Inc.%2C%20I%20would%20like%20to%20talk%20about%20a%20mortgage.",
+       "Hello%20Investsure%20Financial%20Inc.%2C%20I%20am%20a%20licensed%20mortgage%20agent%20and%20would%20like%20to%20talk%20about%20joining%20the%20brokerage."],
+  ru: [encodeURIComponent("Здравствуйте, Investsure Financial Inc. Хочу обсудить ипотеку."),
+       encodeURIComponent("Здравствуйте, Investsure Financial Inc. Я лицензированный ипотечный агент, хочу обсудить работу с вашей брокерской компанией.")],
+  uk: [encodeURIComponent("Доброго дня, Investsure Financial Inc. Хочу обговорити іпотеку."),
+       encodeURIComponent("Доброго дня, Investsure Financial Inc. Я ліцензований іпотечний агент, хочу обговорити співпрацю з вашою брокерською компанією.")]
+};
+const MAIL_SUBJECT = { /* allowed ?subject= values of mailto:info@investsure.ca links */
+  en: [encodeURIComponent("Joining Investsure Financial Inc. as a mortgage agent")],
+  ru: [encodeURIComponent("Присоединение к Investsure Financial Inc. в качестве ипотечного агента")],
+  uk: [encodeURIComponent("Приєднання до Investsure Financial Inc. як іпотечного агента")]
+};
+const INSURANCE_SITE = "https://romanova21.github.io/investsure-insurance/"; /* ru/ and uk/ pages link to its ru/ and uk/ folders */
+function parityKey(url, lang) {
+  let u = url;
+  if (lang !== "en" && u.startsWith(INSURANCE_SITE + lang + "/")) u = INSURANCE_SITE + u.slice((INSURANCE_SITE + lang + "/").length);
+  if (/^https:\/\/wa\.me\/\d+\?text=/.test(u)) u = u.replace(/\?text=.*$/, "");
+  if (/^mailto:[^?]+\?subject=/.test(u)) u = u.replace(/\?subject=.*$/, "");
+  return u;
+}
 
 const failures = [];
 const fail = (m) => failures.push(m);
@@ -226,6 +252,18 @@ for (const page of PAGES) {
     if (a.social.join("\n") !== SOCIAL[lang].join("\n")) fail(`${tag}: .social links are [${a.social.join(", ")}], expected [${SOCIAL[lang].join(", ")}]`);
     const markup = a.html.replace(/<script\b[\s\S]*?<\/script>/gi, ""); // the broker roster builds its Instagram links in a script
     for (const m of markup.matchAll(/<a href="(https:\/\/(?:www\.)?(?:instagram\.com|facebook\.com|t\.me)\/[^"]*)"/g)) if (!SOCIAL[lang].includes(m[1])) fail(`${tag}: social link outside the list for ${lang}: ${m[1]}`);
+    // per-language link variants: each must be this language's own
+    for (const u of a.external) {
+      const wa = u.match(/^https:\/\/wa\.me\/\d+\?text=(.*)$/);
+      if (wa && !WA_TEXT[lang].includes(wa[1])) fail(`${tag}: WhatsApp text is not the ${lang} one: ${decodeURIComponent(wa[1]).slice(0, 60)}`);
+      const ms = u.match(/^mailto:[^?]+\?subject=(.*)$/);
+      if (ms && !MAIL_SUBJECT[lang].includes(ms[1])) fail(`${tag}: mailto subject is not the ${lang} one: ${decodeURIComponent(ms[1]).slice(0, 60)}`);
+      if (u.startsWith(INSURANCE_SITE)) {
+        const rest = u.slice(INSURANCE_SITE.length);
+        if (lang === "en" && /^(ru|uk)\//.test(rest)) fail(`${tag}: insurance-site link points at another language: ${u}`);
+        if (lang !== "en" && !rest.startsWith(lang + "/")) fail(`${tag}: insurance-site link must use the ${lang}/ folder: ${u}`);
+      }
+    }
     // parity with English
     if (lang !== "en") {
       const diff = (A, B) => [...A].filter(x => !B.has(x));
@@ -233,8 +271,14 @@ for (const page of PAGES) {
       if (mi.length || ex.length) fail(`${tag}: ids differ from English (missing: ${mi.join(",") || "-"}; extra: ${ex.join(",") || "-"})`);
       const ma = diff(en.anchors, a.anchors), ea = diff(a.anchors, en.anchors);
       if (ma.length || ea.length) fail(`${tag}: anchors differ (missing: ${ma.join(",") || "-"}; extra: ${ea.join(",") || "-"})`);
-      const se = [...en.external].sort().join("\n"), sa = [...a.external].sort().join("\n");
-      if (en.external.length !== a.external.length || se !== sa) fail(`${tag}: external links differ (${a.external.length} vs ${en.external.length} in English)`);
+      /* footer-style social links inside the body (e.g. Telegram in the Ukrainian article action block) are per language by design
+         and already checked against SOCIAL above; everything else must match English after parityKey normalisation */
+      const keyed = (x) => x.external.filter(u => !SOCIAL[x.lang].includes(u)).map(u => parityKey(u, x.lang)).sort();
+      const se = keyed(en), sa = keyed(a);
+      if (se.length !== sa.length || se.join("\n") !== sa.join("\n")) {
+        const only = (A, B) => A.filter(x => !B.includes(x));
+        fail(`${tag}: external links differ (${sa.length} vs ${se.length} in English; missing: ${only(se, sa).join(", ") || "-"}; extra: ${only(sa, se).join(", ") || "-"})`);
+      }
       if (en.images.length !== a.images.length) fail(`${tag}: ${a.images.length} images, English has ${en.images.length}`);
       const imgSet = (x) => [...new Set(x.images.map(p => p.replace(/^(ru|uk)\//, "")))].sort().join("|");
       if (imgSet(en) !== imgSet(a)) fail(`${tag}: image files differ from English`);

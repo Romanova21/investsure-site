@@ -77,12 +77,19 @@ nav.lang .sep{color:var(--line-2);user-select:none}
 .btn--line:hover{border-color:var(--navy);box-shadow:none}
 .band--dark .btn--line{color:var(--on-dark);border-color:rgba(244,248,252,.4)}
 
+/* ---------- header quick actions: call and WhatsApp, shown where the hamburger is (phones and tablets) ---------- */
+.hdr-quick{display:none;align-items:center;gap:8px;flex:none}
+.hdr-quick a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line-2);border-radius:6px;background:var(--surface);color:var(--green-text);text-decoration:none;transition:border-color .3s,color .3s}
+.hdr-quick a:hover{border-color:var(--navy);color:var(--ink)}
+.hdr-quick svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
 /* ---------- hero ---------- */
 .hero{background:var(--surface);border-bottom:1px solid var(--line);padding-block:clamp(52px,6.5vw,96px);overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(32px,5vw,70px);align-items:center}
 .hero .d1{max-width:13ch}
 .hero .d1 em{font-style:italic;color:var(--green-text)}
-.hero-lede{margin-top:26px}
+.facts-line{margin-top:18px;font-size:13.5px;line-height:1.5;color:var(--ink-3);letter-spacing:.01em}
+.hero-lede{margin-top:22px}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px;align-items:center}
 .reassure{margin-top:26px;font-size:13.5px;color:var(--ink-2);display:flex;align-items:flex-start;gap:11px;max-width:46ch}
 .reassure svg{width:19px;height:19px;flex:none;margin-top:2px;stroke:var(--green-text);fill:none;stroke-width:1.6}
@@ -148,6 +155,11 @@ nav.lang .sep{color:var(--line-2);user-select:none}
 .svc .tag{font-size:11.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
 .svc h3{font-family:var(--display);font-size:25px;font-weight:500}
 .svc p{font-size:14.5px;color:var(--ink-2)}
+/* cards that have a matching article end with a link to it (UX review 30.12.2026, item 5) */
+.svc .card-more{margin-top:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-top:4px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green-text);text-decoration:none;align-self:start}
+.svc .card-more .arw{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.svc article:hover .card-more .arw{transform:translateX(5px)}
+.svc .card-more:hover{text-decoration:underline}
 
 /* ---------- lender panel ---------- */
 .panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(286px,1fr));gap:0 clamp(32px,5vw,70px)}
@@ -319,6 +331,7 @@ footer.site a:hover{color:var(--green-text)}
 @media (max-width:1140px){
   .menu-toggle{display:flex;order:3;margin-left:0}
   nav.lang{order:1;margin-left:auto}
+  .hdr-quick{display:flex;order:2}
   header.site .btn{order:2}
   nav.main{display:none;width:100%;order:4;margin-left:0;flex-direction:column;align-items:stretch;gap:0;margin-top:2px;border-top:1px solid var(--line)}
   nav.main.is-open{display:flex}
@@ -328,8 +341,11 @@ footer.site a:hover{color:var(--green-text)}
   .site .wrap{min-height:0;gap:12px;padding-block:10px}
   header.site .btn{padding:13px 18px;font-size:11.5px;letter-spacing:.07em}
 }
-/* On a phone the logo, the button and the hamburger fill the row; the switcher gets its own thin row under them. */
+/* On a phone the logo, the call and WhatsApp icons and the hamburger fill the row (the "Let's talk" button would not fit beside
+   them at 390px and the icons are the more direct action there); the switcher gets its own thin row under them. */
 @media (max-width:640px){
+  header.site .btn{display:none}
+  .hdr-quick{margin-left:auto}
   nav.lang{order:5;width:100%;justify-content:flex-end;margin:-6px 0 -2px;font-size:11.5px}
   nav.lang a{padding:3px 6px}
 }
@@ -343,6 +359,7 @@ footer.site a:hover{color:var(--green-text)}
 @media (max-width:1240px) and (min-width:1141px){
   :is(html[lang="ru"],html[lang="uk"]) .menu-toggle{display:flex;order:3;margin-left:0}
   :is(html[lang="ru"],html[lang="uk"]) nav.lang{order:1;margin-left:auto}
+  :is(html[lang="ru"],html[lang="uk"]) .hdr-quick{display:flex;order:2}
   :is(html[lang="ru"],html[lang="uk"]) header.site .btn{order:2}
   :is(html[lang="ru"],html[lang="uk"]) nav.main{display:none;width:100%;order:4;margin-left:0;flex-direction:column;align-items:stretch;gap:0;margin-top:2px;border-top:1px solid var(--line)}
   :is(html[lang="ru"],html[lang="uk"]) nav.main.is-open{display:flex}
@@ -398,6 +415,7 @@ footer.site a:hover{color:var(--green-text)}
   .svc{gap:10px}
   .svc article{display:grid;grid-template-columns:29px minmax(0,1fr);column-gap:14px;row-gap:6px;padding:18px 18px 20px}
   .svc article .icon{grid-row:1 / span 3}
+  .svc .card-more{grid-column:2}
   .svc h3{font-size:22px}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stat{padding:22px 16px}
