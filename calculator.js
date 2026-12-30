@@ -7,7 +7,7 @@
        5–9.99% down → 4.00%, 10–14.99% → 3.10%, 15–19.99% → 2.80% of the loan; premium is added to the mortgage.
        Insured amortization: up to 25 years, or 30 years for first-time buyers and newly built homes.
        Provincial sales tax on the premium applies in Ontario, Quebec and Saskatchewan (paid at closing); Ontario 8%.
-   - Qualifying (stress-test) rate: the greater of contract rate + 2% and 5.25%.
+   - Qualifying (stress-test) rate: the greater of contract rate + 2 percentage points and 5.25%.
    - Land transfer tax: Manitoba brackets (0 / 0.5 / 1 / 1.5 / 2%); Ontario brackets with first-time rebate up to $4,000,
      Toronto municipal tax of the same shape with rebate up to $4,475; Alberta has no land transfer tax, only registration fees.
    Pure functions are exported for tests; the DOM part runs only in a browser.

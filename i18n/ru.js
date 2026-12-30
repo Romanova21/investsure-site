@@ -65,7 +65,7 @@
         if(insured) return premPct + " от суммы кредита, включается в ипотеку" + (taxMoney ? "; налог " + taxMoney + " при закрытии сделки" : "");
         return downAtLeast20 ? "Не нужна при взносе от 20%" : "Взнос меньше минимального";
       },
-      qualSub: function(qPct){ return "Вы должны пройти проверку по ставке " + qPct + " (ставка + 2%, но не меньше 5,25%)"; },
+      qualSub: function(qPct){ return "Вы должны пройти проверку по ставке " + qPct + " (ставка + 2 процентных пункта, но не меньше 5,25%)"; },
       balanceSub: function(term, principalPaid){ return "через " + years(term) + "; погашено основного долга " + principalPaid; },
       termInterestSub: function(total){ return "за весь срок амортизации: " + total; },
       payoff: function(yrs){ return yrs.toLocaleString("ru-RU") + " " + pl(Math.round(yrs), "год", "года", "лет"); },

@@ -30,7 +30,7 @@
         if(insured) return premPct + " of the loan, financed" + (taxMoney ? "; tax " + taxMoney + " at closing" : "");
         return downAtLeast20 ? "Not required with 20% or more down" : "Below the minimum down payment";
       },
-      qualSub: function(qPct){ return "You qualify at " + qPct + " (greater of rate + 2% and 5.25%)"; },
+      qualSub: function(qPct){ return "You qualify at " + qPct + " (greater of rate + 2 percentage points and 5.25%)"; },
       balanceSub: function(term, principalPaid){ return "after " + term + " years; principal paid " + principalPaid; },
       termInterestSub: function(total){ return "over the whole amortization: " + total; },
       payoff: function(years){ return years.toLocaleString("en-CA") + " yrs"; },
