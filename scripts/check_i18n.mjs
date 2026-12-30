@@ -32,6 +32,7 @@ const ALL_PAGES = [
   { file: "calculator.html", canon: "calculator.html" },
   { file: "articles.html", canon: "articles.html" },
   { file: "for-brokers.html", canon: "for-brokers.html" },
+  { file: "privacy.html", canon: "privacy.html" },
   { file: "articles/first-time-home-buyer-manitoba-2027.html", canon: "articles/first-time-home-buyer-manitoba-2027.html" },
   { file: "articles/mortgage-renewal-2027.html", canon: "articles/mortgage-renewal-2027.html" },
   { file: "articles/newcomer-mortgage-manitoba.html", canon: "articles/newcomer-mortgage-manitoba.html" }
