@@ -28,6 +28,8 @@ Plain-language guides by Marianna Fradkov, Owner / Mortgage Broker; rules as of 
 - https://www.investsure.ca/articles/first-time-home-buyer-manitoba-2027.html — Buying a first home in Canada in 2027: minimum down payment, default-insurance premium, stress test, land transfer tax (Manitoba example), cash at closing, pre-approval documents.
 - https://www.investsure.ca/articles/mortgage-renewal-2027.html — Mortgage renewal in 2027: the 120-day plan, rate holds, switching lenders without the stress test, fixed or variable, what else to fix at renewal.
 - https://www.investsure.ca/articles/newcomer-mortgage-manitoba.html — Newcomer mortgage in Canada: who qualifies with 5% down, alternative proof of credit, down-payment paper trail, recognised income, document list.
+- https://www.investsure.ca/articles/down-payment-without-surprises.html — A down payment without surprises: the 5% / 10% / 20% minimum down payment scale with worked examples ($350,000, $700,000, $900,000), the 90-day source-of-funds rule, gift letters, closing costs (Manitoba land transfer tax example, the 1.5% the bank asks to see) and a cushion after the purchase.
+- https://www.investsure.ca/articles/bank-said-no-what-next.html — The bank said "no", what comes next: why lenders decline (documented income, debts, credit score around 680, down payment source, self-employment, stress test), how lenders differ, how to rebuild the file, what a pre-approval does and does not guarantee, plan B and timelines.
 
 ## Russian and Ukrainian pages (same content and structure, translated; English is the default at the root)
 Russian (ru):
@@ -38,6 +40,8 @@ Russian (ru):
 - https://www.investsure.ca/ru/articles/first-time-home-buyer-manitoba-2027.html — первое жильё в Канаде в 2027 году
 - https://www.investsure.ca/ru/articles/mortgage-renewal-2027.html — продление ипотеки в 2027 году
 - https://www.investsure.ca/ru/articles/newcomer-mortgage-manitoba.html — ипотека для новоприбывших в Канаде
+- https://www.investsure.ca/ru/articles/down-payment-without-surprises.html — первый взнос без сюрпризов
+- https://www.investsure.ca/ru/articles/bank-said-no-what-next.html — банк сказал «нет» — что дальше
 - https://www.investsure.ca/ru/for-brokers.html — брокерам: программы, доли комиссии и платежи
 - https://www.investsure.ca/ru/privacy.html — уведомление о конфиденциальности
 Ukrainian (uk):
@@ -48,6 +52,8 @@ Ukrainian (uk):
 - https://www.investsure.ca/uk/articles/first-time-home-buyer-manitoba-2027.html — перше житло в Канаді у 2027 році
 - https://www.investsure.ca/uk/articles/mortgage-renewal-2027.html — продовження іпотеки у 2027 році
 - https://www.investsure.ca/uk/articles/newcomer-mortgage-manitoba.html — іпотека для новоприбулих у Канаді
+- https://www.investsure.ca/uk/articles/down-payment-without-surprises.html — початковий внесок без сюрпризів
+- https://www.investsure.ca/uk/articles/bank-said-no-what-next.html — банк сказав «ні» — що далі
 - https://www.investsure.ca/uk/for-brokers.html — брокерам: програми, частки комісії та платежі
 - https://www.investsure.ca/uk/privacy.html — повідомлення про конфіденційність
 

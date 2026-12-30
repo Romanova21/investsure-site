@@ -35,7 +35,9 @@ const ALL_PAGES = [
   { file: "privacy.html", canon: "privacy.html" },
   { file: "articles/first-time-home-buyer-manitoba-2027.html", canon: "articles/first-time-home-buyer-manitoba-2027.html" },
   { file: "articles/mortgage-renewal-2027.html", canon: "articles/mortgage-renewal-2027.html" },
-  { file: "articles/newcomer-mortgage-manitoba.html", canon: "articles/newcomer-mortgage-manitoba.html" }
+  { file: "articles/newcomer-mortgage-manitoba.html", canon: "articles/newcomer-mortgage-manitoba.html" },
+  { file: "articles/down-payment-without-surprises.html", canon: "articles/down-payment-without-surprises.html" },
+  { file: "articles/bank-said-no-what-next.html", canon: "articles/bank-said-no-what-next.html" }
 ];
 const PAGES = opt("--page") ? ALL_PAGES.filter(p => opt("--page").split(",").includes(p.file)) : ALL_PAGES;
 const FILTERED = LANGS.length !== 3 || PAGES.length !== ALL_PAGES.length;

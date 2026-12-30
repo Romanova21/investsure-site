@@ -32,7 +32,8 @@ const PORT = 8765 + Math.floor(Math.random() * 100);
 const BASE = `http://127.0.0.1:${PORT}/`;
 
 const PAGES = ["index.html", "insurance.html", "calculator.html", "articles.html", "for-brokers.html", "privacy.html",
-  "articles/first-time-home-buyer-manitoba-2027.html", "articles/mortgage-renewal-2027.html", "articles/newcomer-mortgage-manitoba.html"];
+  "articles/first-time-home-buyer-manitoba-2027.html", "articles/mortgage-renewal-2027.html", "articles/newcomer-mortgage-manitoba.html",
+  "articles/down-payment-without-surprises.html", "articles/bank-said-no-what-next.html"];
 const CYR = /[Ѐ-ӿ]/;
 const failures = [];
 const fail = (m) => { failures.push(m); console.log("  FAIL " + m); };
